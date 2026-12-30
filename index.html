@@ -403,6 +403,46 @@ th{font-weight:600;color:var(--muted);font-size:.8rem;text-transform:uppercase;l
 .exsw[aria-checked="true"] .exsw-k{background:var(--accent)}
 .exsw[aria-checked="true"] .exsw-k::after{left:14px}
 
+/* AIME links: carve-outs, exam index, study pages */
+.al-box{margin:22px 0 6px;border:1px solid var(--line);border-left:6px solid var(--hi);border-radius:0 12px 12px 0;background:var(--surface);padding:10px 14px}
+.al-box>summary{cursor:pointer;display:flex;align-items:center;gap:10px;list-style:none}
+.al-box>summary::-webkit-details-marker{display:none}
+.al-badge{font-family:var(--f-mono);font-size:.7rem;font-weight:700;letter-spacing:.06em;background:var(--hi);color:var(--ink);border-radius:6px;padding:2px 6px}
+.al-cnt{margin-left:auto;font-family:var(--f-mono);font-size:.8rem;color:var(--muted)}
+.al-items{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.al-item{border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.al-item>summary{cursor:pointer;display:flex;align-items:center;gap:10px;padding:6px 10px;list-style:none}
+.al-item>summary::-webkit-details-marker{display:none}
+.al-item[open]>summary{border-bottom:1px solid var(--line)}
+.al-body{display:flex;flex-direction:column;gap:10px;padding:10px 14px}
+.al-p{margin:0}
+.al-sub{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.al-sub>summary{cursor:pointer;font-weight:600}
+.al-sub p{margin:6px 0 0}
+.al-tour{margin:8px 0 0;padding-left:22px;display:flex;flex-direction:column;gap:10px}
+.al-tour li{padding:6px 10px;border-radius:8px;border:1px solid transparent}
+.al-tour li>div{margin-top:4px}
+.al-tour li.here{background:var(--hi-soft);border-color:var(--hi)}
+.al-tag{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.al-tag button{font-family:var(--f-mono);font-size:.72rem;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:6px;padding:1px 6px;cursor:pointer;text-align:left}
+.al-tag button:hover{color:var(--accent);border-color:var(--accent)}
+.al-tag.cur .al-tl{background:var(--hi);color:var(--ink);border-color:var(--hi);font-weight:700}
+.al-home{max-width:1000px;display:flex;flex-direction:column;gap:10px}
+.al-home h2,.al-h{margin:6px 0 0}
+.al-tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.al-test{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);cursor:pointer;text-align:left}
+.al-test:hover{border-color:var(--accent);background:var(--accent-soft)}
+.al-test small{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.al-exam{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.al-q{display:flex;flex-direction:column;gap:10px}
+.al-qh{display:flex;align-items:center;gap:10px}
+.al-qt{font-weight:600}
+.al-skills{display:flex;flex-direction:column;gap:10px}
+.al-skill{display:flex;gap:12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:10px 14px}
+.al-sn{font-family:var(--f-mono);font-weight:700;color:var(--accent)}
+.al-sc{display:flex;flex-direction:column;gap:6px;min-width:0}
+.al-sc p{margin:0}
+.al-back{margin-bottom:8px}
 /* AIME Deep Dives */
 .dd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1000px}
 @media (max-width:700px){.dd-grid{grid-template-columns:1fr}}
@@ -20756,6 +20796,1624 @@ DD({ yr: 2026, t: "II", n: 15, topic: "Counting mod 3, Fano plane", title: "Seve
     ["Is there a symmetry shortcut?", "The 7 positions are all alike (the Fano plane looks the same from every point), which is why counts come in multiples of 7."],
   ] });
 /* =========================================================
+   AIME LINKS: real AIME problems (2020-2026) tied to the lessons and Textbook sections they use.
+   AIME_SK: skill key -> { les: Learn lesson id, book: "chapter.section" Textbook ref, idea: short key idea }
+   AL(id, o): one problem. id is "2026-I-6". For 2024-2026 the problem text, title and answer come
+     from the Deep Dive (AIME_DD); older problems carry their own { title, topic, ans, p }.
+     o.sk   = skill keys the problem needs, most important first
+     o.tour = guided tour: [[skill key or "", step html], ...]; each step is tagged with the skill it uses.
+   Problems are restated in our own words (same math). Every answer was checked by computer.
+   ========================================================= */
+const AIME_SK = {
+  /* algebra */
+  vieta:    { les: "aime-vieta", book: "alg2.vieta", idea: "For a polynomial, the sum of the roots, the sum of products two at a time, and the product of the roots can be read straight off the coefficients. For x² + bx + c: sum = −b, product = c. You never have to find the roots themselves." },
+  poly:     { les: "aime-poly", book: "alg2.poly", idea: "A polynomial is pinned down by its roots and leading coefficient: P(x) = a(x − r₁)(x − r₂)…. Plugging in a value, or dividing and looking at the remainder, turns a polynomial question into arithmetic." },
+  logs:     { les: "aime-logs", book: "exp.logs", idea: "log_b(x) is the exponent you put on b to get x. Logs turn products into sums and powers into multipliers: log(xy) = log x + log y, log(xⁿ) = n·log x. Change of base: log_a b = log b / log a." },
+  series:   { les: "aime-series", book: "seq.sums", idea: "To add a long list, look for a pattern: pair terms, use 1 + 2 + … + n = n(n + 1)/2 and the square and cube formulas, or split each term so neighbors cancel (telescoping)." },
+  recseq:   { les: "aime-series", book: "seq.rec", idea: "A recursive sequence defines each term from earlier ones. Compute the first several terms by hand; they usually repeat or follow a simple rule you can prove." },
+  amgm:     { les: "aime-amgm", book: "seq.amgm", idea: "For positive numbers, the average is at least the geometric mean: (a + b)/2 ≥ √(ab), with equality only when a = b. It finds the smallest or largest value of an expression." },
+  quad:     { les: "quadratics", book: "alg2.quad", idea: "A quadratic ax² + bx + c = 0 is solved by factoring, completing the square, or the quadratic formula. The discriminant b² − 4ac tells you how many real roots there are." },
+  systems:  { les: "systems", book: "alg1.lineq", idea: "With several equations, add, subtract or multiply them together to make the unknowns cancel. Look for symmetry: adding all the equations often gives something simple." },
+  wordeq:   { les: "word-eq", book: "alg1.words", idea: "Name the unknown quantities with letters, then translate each sentence into an equation. Count equations against unknowns." },
+  lines:    { les: "lines", book: "geo2.coords", idea: "A line is y = mx + b: slope m = rise/run, b = where it crosses the y-axis. Two points pin down a line." },
+  drt:      { les: "drt", book: "arith.ratios", idea: "Distance = rate × time. With a current or a moving walkway, add the velocities as arrows (the swimmer's own arrow plus the water's)." },
+  mean:     { les: "averages", book: "arith.averages", idea: "Mean = total ÷ count. Pairing items that average to the same value (like a and its mirror) finds the mean without adding everything." },
+  seqs:     { les: "sequences", book: "seq.arith", idea: "An arithmetic sequence adds the same amount each step: a, a + d, a + 2d, …. A geometric sequence multiplies by the same ratio: a, ar, ar², …." },
+  funcs:    { les: "a12-functions", book: "alg2.functions", idea: "Think of a function as a machine. For f(f(x)), run the machine twice. Graphs of |…| pieces fold the picture at zero." },
+  absval:   { les: "inequalities", book: "alg1.ineq", idea: "|x| is the distance from 0. Solve |stuff| = k by splitting into stuff = k or stuff = −k, and keep track of which case you are in." },
+  exprules: { les: "exp-rules", book: "exp.rules", idea: "Same base: multiply means add exponents, power of a power means multiply exponents. Rewrite everything with the same base before comparing." },
+  identity: { les: "expansions", book: "alg1.expr", idea: "Known expansions save work: (a + b)² = a² + 2ab + b², a² + b² = (a + b)² − 2ab, a³ + b³ = (a + b)(a² − ab + b²)." },
+  factor:   { les: "sfft", book: "nt.dioph", idea: "Factor an equation so one side is a product: xy + ax + by = c becomes (x + b)(y + a) = c + ab. Then list the factor pairs." },
+  conics:   { les: "a12-conics", book: "geo2.coords", idea: "Circles, ellipses and parabolas are equations in x and y. Adding or subtracting two of them can cancel the squared terms and leave a simpler curve." },
+  /* number theory */
+  mod:      { les: "modular", book: "nt.mod", idea: "Work with remainders only. You can add, subtract and multiply remainders, and the answer's remainder is the same." },
+  crt:      { les: "aime-crt", book: "nt.units", idea: "Split a modulus into coprime pieces (1000 = 8 × 125), solve each piece, then glue the answers together (Chinese Remainder Theorem). An inverse of a mod m is the number that multiplies a to 1." },
+  euler:    { les: "aime-euler", book: "nt.units", idea: "Powers repeat in cycles mod m. Fermat: a^(p−1) ≡ 1 mod a prime p. Euler: a^φ(m) ≡ 1 when gcd(a, m) = 1. The order of a is the smallest k with a^k ≡ 1, and it divides φ(m)." },
+  divcount: { les: "num-divisors", book: "nt.divisors", idea: "If n = p^a · q^b · …, then n has (a + 1)(b + 1)… positive divisors: each prime's exponent can be 0 up to its maximum." },
+  divsum:   { les: "aime-divsum", book: "nt.divisors", idea: "Divisor sums multiply across primes: σ(p^a q^b) = (1 + p + … + p^a)(1 + q + … + q^b)." },
+  primes:   { les: "primes", book: "nt.primes", idea: "Write numbers as products of primes. Most divisibility and perfect-square questions become questions about exponents." },
+  gcd:      { les: "gcd-lcm", book: "nt.divisors", idea: "gcd takes the smaller power of each prime, lcm the larger. gcd(a, b) = gcd(a, b − a), so subtracting doesn't change a gcd." },
+  floor:    { les: "aime-floor", book: "nt.dioph", idea: "⌊x⌋ is x rounded down. Write x = n + f with n whole and 0 ≤ f < 1. Count how often ⌊x⌋ takes each value; for primes in n!, add ⌊n/p⌋ + ⌊n/p²⌋ + …." },
+  dioph:    { les: "aime-dioph", book: "nt.dioph", idea: "For whole-number equations, factor, bound the size of the variables, or look at remainders to rule cases out. Then check what's left." },
+  bases:    { les: "bases", book: "nt.bases", idea: "In base b, the digits abc mean a·b² + b·b + c. Turn every base statement into an ordinary equation in base 10." },
+  digits:   { les: "digits", book: "nt.bases", idea: "Write a number by its digits: a 3-digit number abc is 100a + 10b + c. Digits are whole numbers from 0 to 9, which limits the cases." },
+  /* counting and probability */
+  bij:      { les: "aime-bij", book: "count.special", idea: "Match the hard-to-count things one-to-one with easier things, then count those. Stars and bars is the classic match." },
+  stars:    { les: "stars-bars", book: "count.special", idea: "Splitting n identical items into k groups: C(n + k − 1, k − 1) ways if groups may be empty, C(n − 1, k − 1) if every group gets at least one." },
+  rec:      { les: "aime-rec", book: "count.special", idea: "Count by building: the number of ways for size n comes from smaller sizes (often a(n) = a(n − 1) + a(n − 2)). Fill a table from the bottom up." },
+  pie:      { les: "aime-pie", book: "count.methods", idea: "Inclusion–exclusion: add the single sets, subtract the pairwise overlaps, add back triple overlaps, and so on." },
+  casework: { les: "casework", book: "count.methods", idea: "Split into cases that don't overlap and cover everything, count each, then add." },
+  comb:     { les: "combinations", book: "count.pc", idea: "C(n, k) counts ways to choose k things from n when order doesn't matter. Multiply choices that happen one after another." },
+  perm:     { les: "permutations", book: "count.pc", idea: "Arrangements where order matters: n! for all n things, n!/(n − k)! for k of them in order." },
+  binom:    { les: "pascal", book: "count.pascal", idea: "Binomial coefficients sit in Pascal's triangle and satisfy identities like Vandermonde: Σ C(m, k)C(n, r − k) = C(m + n, r)." },
+  complement: { les: "complementary", book: "count.methods", idea: "When the good cases are messy, count the bad cases and subtract from the total." },
+  ev:       { les: "aime-ev", book: "prob.ev", idea: "Expected value = sum of (value × probability). Linearity: the expected total is the sum of the expected parts, even when they're not independent." },
+  states:   { les: "aime-states", book: "prob.geoprob", idea: "Name the situations (states) the process can be in. Write each state's probability or expected value from the states it can move to, then solve the equations." },
+  prob:     { les: "prob-basic", book: "prob.basic", idea: "Probability = good outcomes ÷ total outcomes, when all outcomes are equally likely." },
+  condprob: { les: "conditional", book: "prob.multi", idea: "Multiply probabilities along a path of steps; add the paths. For a condition, divide by the probability of the condition." },
+  geoprob:  { les: "geo-prob", book: "prob.geoprob", idea: "When a point is picked at random in a region, probability = good area ÷ total area." },
+  /* geometry */
+  trig:     { les: "aime-trig", book: "trig.laws", idea: "Law of Cosines: c² = a² + b² − 2ab·cos C. Law of Sines: a/sin A = 2R. Area = ½ab·sin C." },
+  bisector: { les: "aime-bisector", book: "geo1.centers", idea: "An angle bisector splits the opposite side in the ratio of the adjacent sides. The incenter is where the bisectors meet; the inradius r satisfies Area = r × (semiperimeter)." },
+  cyclic:   { les: "aime-cyclic", book: "geo3.power", idea: "Four points on a circle: opposite angles add to 180°, and Ptolemy says AC·BD = AB·CD + AD·BC." },
+  power:    { les: "power-point", book: "geo3.power", idea: "Power of a point: for two lines through P meeting a circle, PA·PB = PC·PD. For a tangent, PT² = PA·PB." },
+  coords:   { les: "aime-coords", book: "geo2.coords", idea: "Put the figure on a grid with a convenient origin. Distances, midpoints and slopes become algebra." },
+  solid3d:  { les: "aime-3d", book: "geo4.distances", idea: "Cut the solid with a plane through the important points so the problem becomes a flat picture, or use 3D coordinates." },
+  pyth:     { les: "pythagorean", book: "geo1.right", idea: "In a right triangle, a² + b² = c². Drop a perpendicular to make right triangles when there aren't any." },
+  similar:  { les: "similar-triangles", book: "geo1.similar", idea: "Same angles means same shape: matching sides are in one fixed ratio, and areas are in the square of that ratio." },
+  special:  { les: "special-right", book: "geo1.right", idea: "45-45-90 sides are 1 : 1 : √2. 30-60-90 sides are 1 : √3 : 2. A 45° or 60° angle is a signal to drop a perpendicular and use these." },
+  heron:    { les: "heron", book: "geo2.area", idea: "Heron's formula: Area = √(s(s − a)(s − b)(s − c)) with s the semiperimeter. The 13-14-15 triangle has area 84." },
+  angles:   { les: "angle-chasing", book: "geo1.angles", idea: "Label one angle x and fill in every other angle you can: triangles add to 180°, isosceles triangles have equal base angles, straight lines add to 180°." },
+  inscribed:{ les: "inscribed-angles", book: "geo3.angles", idea: "An inscribed angle is half the arc it cuts off. Angles that see the same arc are equal." },
+  tangent:  { les: "tangents", book: "geo3.tangents", idea: "A tangent is perpendicular to the radius at the touching point. Two tangents from one point are the same length." },
+  area:     { les: "basic-area", book: "geo2.area", idea: "Area = ½ × base × height for triangles. Split odd shapes into triangles and rectangles, or subtract." },
+  shoelace: { les: "picks-shoelace", book: "geo2.area", idea: "With coordinates, the shoelace formula gives a polygon's area: ½|Σ(xᵢyᵢ₊₁ − xᵢ₊₁yᵢ)|." },
+  polygons: { les: "polygon-angles", book: "geo2.polygons", idea: "Each interior angle of a regular n-gon is 180(n − 2)/n degrees. Many polygon problems turn into triangles from the center." },
+  volume:   { les: "cones-spheres", book: "geo4.volume", idea: "Volumes: box l·w·h, pyramid or cone ⅓·base·height, sphere (4/3)πr³." },
+  circles:  { les: "circle-area", book: "geo3.basics", idea: "Area πr², circumference 2πr. A sector is the fraction (angle/360) of the whole circle." },
+  /* complex numbers and trig */
+  complex:  { les: "aime-complex", book: "cx.basics", idea: "A complex number a + bi is a point (a, b). |z| is its distance from 0, and z·z̄ = |z|²." },
+  polar:    { les: "aime-polar", book: "cx.polar", idea: "Write z = r(cos θ + i sin θ). Multiplying multiplies lengths and adds angles, so zⁿ has length rⁿ and angle nθ (De Moivre)." },
+  unity:    { les: "aime-unity", book: "cx.polar", idea: "The nth roots of unity are the n points evenly spaced on the unit circle. They are the roots of xⁿ − 1, so ∏(x − ωᵏ) = xⁿ − 1, and they add to 0." },
+  trigid:   { les: "aime-trigid", book: "trig.ids", idea: "sin² + cos² = 1, double angle sin 2θ = 2 sin θ cos θ, and sum-to-product formulas rewrite trig expressions into something you can solve." },
+  unitcirc: { les: "a12-unit-circle", book: "trig.defs", idea: "cos θ and sin θ are the x and y of the point at angle θ on the unit circle. Signs and repeats follow from where that point is." },
+  /* strategy */
+  patterns: { les: "patterns", book: "play.patterns", idea: "Try small cases, write them in a table, and look for the rule. Then check why the rule must keep going." },
+  parity:   { les: "parity", book: "play.patterns", idea: "Look for something that never changes (an invariant), like odd/even or a remainder. It rules out whole groups of cases at once." },
+};
+const AIME_AL = {};
+const AL = (id, o) => {
+  const [yr, t, n] = id.split("-");
+  o.sk = [...new Set([...(o.sk || []), ...o.tour.map(x => x[0]).filter(Boolean)])];   // every tagged step links back
+  AIME_AL[id] = Object.assign({ id, yr: +yr, t, n: +n }, o);
+};
+// full record: Deep Dive text when there is one
+function alProb(id) {
+  const o = AIME_AL[id]; if (!o) return null;
+  const d = typeof ddGet === "function" ? ddGet(id) : AIME_DD.find(x => x.id === id);
+  return d ? { ...d, ...o, p: o.p || d.p, title: o.title || d.title, topic: o.topic || d.topic, ans: o.ans ?? d.ans, fig: o.fig || d.fig, dd: true } : o;
+}
+const alAll = () => Object.keys(AIME_AL).map(alProb).sort((a, b) => b.yr - a.yr || (b.t > a.t ? 1 : b.t < a.t ? -1 : 0) || a.n - b.n);
+const alTests = () => [...new Set(alAll().map(o => `${o.yr}-${o.t}`))];
+// which lesson or section a skill points to
+function skInfo(k) {
+  const s = AIME_SK[k]; if (!s) return null;
+  const ci = CURRICULUM.findIndex(c => c.groups.some(g => g.lessons.some(l => (l.id || l[0]) === s.les)));
+  const c = CURRICULUM[ci], l = c && lessonMetaLite(s.les);
+  const [bc, bs] = s.book.split("."), bi = BOOK.findIndex(x => x.id === bc), bch = BOOK[bi], si = bch ? bch.secs.findIndex(x => x.id === bs) : -1;
+  return { ...s, key: k, chapN: ci + 1, chapT: c ? c.title : "", lesT: l ? l.title : s.les,
+    learn: c ? `Ch. ${ci + 1} ${c.title} › ${l ? l.title : s.les}` : s.les,
+    bookT: si >= 0 ? `Textbook ${bi + 1}.${si + 1} ${bch.secs[si].t}` : "" };
+}
+// problems that use a lesson ("les") or a Textbook section ("book"), newest first
+const alFor = (kind, ref) => alAll().filter(o => o.sk.some(k => AIME_SK[k] && AIME_SK[k][kind] === ref));
+/* AIME links: 2026 AIME I and II. Problem text lives in the Deep Dives (0644, 0649c, 0649d). */
+
+/* ----- 2026 AIME I ----- */
+AL("2026-I-1", { sk: ["wordeq", "systems"], tour: [
+  ["wordeq", "Signal: three people, speeds “2 mph faster”, start times “one hour after”. Name only the base quantities: Patrick's speed v and Patrick's time T. Then Tanya: speed v + 2, time T − 1. Jose: speed v + 9, time T − 2."],
+  ["wordeq", "Same road, same finish, so the three distances are equal: vT = (v + 2)(T − 1) = (v + 9)(T − 2)."],
+  ["systems", "Expand each. The vT cancels on both sides: 0 = −v + 2T − 2 and 0 = −2v + 9T − 18. Two linear equations, two unknowns."],
+  ["systems", "From the first, v = 2T − 2. Substitute: −2(2T − 2) + 9T − 18 = 0 → 5T = 14 → T = 14/5, v = 18/5."],
+  ["", "d = vT = (18/5)(14/5) = 252/25, already in lowest terms. m + n = 252 + 25 = <b>277</b>."],
+] });
+AL("2026-I-2", { sk: ["casework", "stars"], tour: [
+  ["casework", "A palindrome's digits pair up around the middle. Digit sum = 2 × (first half) + middle. 13 is odd, so the length is odd and the middle digit is odd: 1, 3, 5, 7 or 9. That's 5 cases."],
+  ["casework", "Middle m leaves 13 − m for the pairs, so the first half adds to s = (13 − m)/2: m = 1 → s = 6, m = 3 → 5, m = 5 → 4, m = 7 → 3, m = 9 → 2."],
+  ["stars", "Count ordered lists of digits 1–9 (any length) adding to s. Those are compositions of s: 2^(s − 1) of them (choose where to cut s ones into blocks). Digits can't exceed 9 since s ≤ 6."],
+  ["", "Add: 2⁵ + 2⁴ + 2³ + 2² + 2¹ = 32 + 16 + 8 + 4 + 2 = <b>62</b>."],
+] });
+AL("2026-I-3", { sk: ["solid3d", "pyth", "circles"], tour: [
+  ["solid3d", "3D picture, so slice it: take the vertical plane through the center O and the point P. The hemisphere becomes a half circle of radius 200, the ball a circle of radius 42 sitting on the floor at P."],
+  ["solid3d", "The ball fits inside a sphere of radius 200 exactly when its center is at most 200 − 42 = 158 from O."],
+  ["pyth", "The ball's center is 42 above P. Right triangle: (OP)² + 42² ≤ 158². So OP² ≤ 158² − 42² = (158 − 42)(158 + 42) = 116 · 200 = 23200."],
+  ["circles", "T is a disk of radius √23200. Area ratio = radius² ratio = 23200/40000 = 29/50. Answer 29 + 50 = <b>79</b>."],
+] });
+AL("2026-I-4", { sk: ["factor", "primes"], tour: [
+  ["factor", "Signal: a + b + ab. Add 1 and it factors: n + 1 = ab + a + b + 1 = (a + 1)(b + 1). This is Simon's Favorite Factoring Trick."],
+  ["primes", "So n + 1 must be a product of two different factors, each at least 2. Primes can't do it. A prime squared p² only splits as p · p (equal). Every other composite works."],
+  ["primes", "n ≤ 100 means n + 1 runs over 2 to 101. Composites up to 101: 100 numbers minus 26 primes = 74 (2..101 has 100 numbers; 26 primes from 2 to 101)."],
+  ["", "Remove prime squares 4, 9, 25, 49: 74 − 4 = <b>70</b>."],
+] });
+AL("2026-I-5", { sk: ["coords", "trigid"], tour: [
+  ["coords", "Rotations are easiest on a grid. Put B = (0, 0), A = (1, 0). Rotating A about B by θ gives A′ = (cos θ, sin θ)."],
+  ["coords", "Rotating B about A′ clockwise by θ: the arrow A′→B points at θ + 180°; turning it clockwise by θ makes it point straight left. So B′ = A′ − (1, 0) = (cos θ − 1, sin θ)."],
+  ["trigid", "AB′² = (cos θ − 2)² + sin² θ = cos² θ + sin² θ − 4cos θ + 4 = 5 − 4cos θ, using sin² + cos² = 1."],
+  ["", "Set 5 − 4cos θ = 16/9 → cos θ = 29/36. Answer 29 + 36 = <b>65</b>."],
+] });
+AL("2026-I-6", { sk: ["logs", "vieta", "divcount"], tour: [
+  ["logs", "x is in the base and in the exponent, so take logs. Let L = log₂₀₂₆ x. Left side x^(L/20) has log L · L/20 = L²/20. Right side has log log₂₀₂₆ 26 + L."],
+  ["vieta", "L² − 20L − 20 log₂₀₂₆ 26 = 0. The constant is negative, so there are two real roots. By Vieta, L₁ + L₂ = 20 (you never need the roots)."],
+  ["logs", "x₁x₂ = 2026^(L₁) · 2026^(L₂) = 2026^(L₁ + L₂) = 2026²⁰."],
+  ["divcount", "2026 = 2 · 1013 (prime), so 2026²⁰ = 2²⁰ · 1013²⁰ has (20 + 1)(20 + 1) = <b>441</b> divisors."],
+] });
+AL("2026-I-7", { sk: ["perm", "complement"], tour: [
+  ["perm", "An onto function from a 6-element set to itself is a permutation: 6! = 720 of them. Every permutation splits into cycles."],
+  ["perm", "Applying π six times returns every element exactly when each cycle length divides 6: lengths 1, 2, 3 or 6 are fine, 4 and 5 are not."],
+  ["complement", "Count the bad ones and subtract. A 5-cycle: choose its 5 elements (6 ways), arrange in a cycle (4! = 24): 144."],
+  ["complement", "A 4-cycle: choose 4 (15 ways), arrange (3! = 6), and the other 2 are either both fixed or swapped (2 ways): 180. A 4-cycle and a 5-cycle can't both fit."],
+  ["", "720 − 144 − 180 = <b>396</b>."],
+] });
+AL("2026-I-8", { sk: ["divcount", "mod"], tour: [
+  ["primes", "Factor 17017 = 7 · 11 · 13 · 17. A divisor of 17017¹⁷ is 7^a 11^b 13^c 17^d with each exponent 0 to 17."],
+  ["mod", "Work mod 12: 13 ≡ 1, 7 ≡ 7, 11 ≡ 11, 17 ≡ 5. Each of 7, 11, 5 squares to 1 mod 12, so only whether the exponent is odd or even matters."],
+  ["mod", "Products: 7 · 11 ≡ 5, 7 · 5 ≡ 11, 11 · 5 ≡ 7, 7 · 11 · 5 ≡ 1. Remainder 5 happens for “only 17 odd” or “7 and 11 odd, 17 even”."],
+  ["divcount", "Each exponent has 9 odd and 9 even choices, and c is free (18 choices). Each case: 9 · 9 · 9 · 18 = 13122. Two cases: 26244 → <b>244</b>."],
+] });
+AL("2026-I-9", { sk: ["condprob", "casework"], tour: [
+  ["condprob", "“Given that” means conditional probability: count outcomes with the condition, then the good ones among them. Let fₖ be the face sticker k lands on."],
+  ["condprob", "Evens visible means: f₂, f₄, f₆ all different; f₃ ≠ f₂; f₅ ∉ {f₂, f₄}; f₁ anything. Fix the evens' faces (symmetric); the odd stickers then have 6 · 5 · 4 = 120 allowed choices."],
+  ["casework", "Exactly one blank face means 5 faces used: exactly two of f₁, f₃, f₅ land on new faces, on different ones. Case f₅ = f₆: f₃ and f₁ both new and different: 3 · 2 = 6."],
+  ["casework", "Case f₅ new (3 ways): exactly one of f₁, f₃ also new. f₃ on a used face (3 allowed) and f₁ on one of the 2 other new faces: 6. f₃ new (2 ways) and f₁ on one of 5 used faces: 10. So 16 each: 48."],
+  ["", "Good = 54 of 120 = 9/20. Answer <b>29</b>."],
+] });
+AL("2026-I-10", { sk: ["trig", "inscribed", "trigid"], tour: [
+  ["trig", "13-14-15 triangle: area 84 (Heron), circumradius R = abc/(4·Area) = 65/8. cos A = 33/65, cos B = 5/13, cos C = 3/5."],
+  ["inscribed", "All six points lie on the circumcircle. Arc between vertices is twice the opposite angle. Rotating by φ moves every point by arc φ; A′C′ ⊥ BC needs φ = 90° − C, so sin φ = 3/5, cos φ = 4/5."],
+  ["trig", "Split the hexagon into six triangles from the center. A triangle with two sides R and angle α has area ½R² sin α. The six central angles are φ, 2B − φ, φ, 2A − φ, φ, 2C − φ."],
+  ["trigid", "Expand sin(2X − φ) = sin 2X cos φ − cos 2X sin φ with the double-angle formulas. The total comes to 99648/21125, so Area = ½ · (4225/64) · 99648/21125 ≈ 155.7."],
+  ["", "Closest integer: <b>156</b>."],
+] });
+AL("2026-I-11", { sk: ["absval", "patterns"], tour: [
+  ["absval", "Key bound: for neighbors a, b, |a − b| ≤ |a − 32.5| + |b − 32.5|, with equality when one is small (≤ 32) and the other big (≥ 33)."],
+  ["absval", "Add over all 112 neighbor pairs: each cell's |value − 32.5| counts once per neighbor. Interior cells have 4 neighbors, edges 3, corners 2."],
+  ["patterns", "To make the bound big, give the biggest |n − 32.5| values to cells with the most neighbors: 36 interior → 3312, 24 edge → 576, 4 corners → 8. Total 3896."],
+  ["parity", "Reach it with a checkerboard: small numbers on black, big on white, so every neighbor pair is small–big. M = 3896 → <b>896</b>."],
+] });
+AL("2026-I-12", { sk: ["solid3d", "coords"], tour: [
+  ["coords", "Put the plane P at z = 0: A = (0, 0), B = (6, 0), C = (0, 4). A sphere touching P at (x, y) with radius ρ has center (x, y, ρ)."],
+  ["solid3d", "All four spheres also touch the same plane T from the same side. Writing that condition out shows ρ is a linear function of the touching point: ρ = α + βx + γy."],
+  ["coords", "Fit it: A gives α = 1, B gives 1 + 6β = 2 → β = 1/6, C gives 1 + 4γ = 3 → γ = 1/2. So ρ = 1 + x/6 + y/2."],
+  ["coords", "Centroid G = (2, 4/3). Reflect over BC (2x + 3y = 12): D = (42/13, 124/39)."],
+  ["", "r = 1 + 7/13 + 62/39 = 122/39. Answer <b>161</b>."],
+] });
+AL("2026-I-13", { sk: ["binom", "euler", "mod"], tour: [
+  ["binom", "S_r adds C(10000, k) over k ≡ r mod 502. That's the coefficient of x^r in (1 + x)^10000 after treating x^502 as 1."],
+  ["euler", "Mod the prime 503, Fermat-style: (1 + x)^503 ≡ 1 + x^503 (the middle binomials are multiples of 503). And x^503 = x · x^502 ≡ x. So (1 + x)^503 ≡ 1 + x."],
+  ["mod", "10000 = 19 · 503 + 443, so (1 + x)^10000 ≡ (1 + x)^19 (1 + x)^443 = (1 + x)^462. No exponent reaches 502, so S_r ≡ C(462, r) mod 503."],
+  ["binom", "For r ≤ 462, C(462, r) has no factor 503: not a multiple. For 463 ≤ r ≤ 501 it's 0: a multiple. That's 501 − 463 + 1 = <b>39</b>."],
+] });
+AL("2026-I-14", { sk: ["trig", "polar", "trigid"], tour: [
+  ["polygons", "Equiangular pentagon: each interior angle is 108°, so each turn is 72°."],
+  ["trig", "Each diagonal skips one vertex: d² = aᵢ² + aᵢ₊₁² + 2aᵢaᵢ₊₁ cos 72° (Law of Cosines with the 108° angle). Adding all five: 800 = 2 · 308 + 2cos 72° · Σ(adjacent products) → Σadj = 92(√5 + 1)."],
+  ["polar", "Treat sides as vectors turning by 72° each; they add to zero. Square that zero: 0 = Σaᵢ² + 2cos 72° · Σadj + 2cos 144° · Σ(non-adjacent products)."],
+  ["trigid", "cos 72° = (√5 − 1)/4, cos 144° = −(√5 + 1)/4. Solve: Σnon = 246(√5 − 1)."],
+  ["", "Perimeter² = Σaᵢ² + 2(Σadj + Σnon) = 308 + 184(√5 + 1) + 492(√5 − 1) = 676√5. Answer <b>681</b>."],
+] });
+AL("2026-I-15", { sk: ["rec", "casework"], tour: [
+  ["patterns", "Start small: 2 × 2 into 1 loop: 1 way. 4 × 4 into 2 loops: 3 ways (outer ring + center, two horizontal 2 × 4 bands, two vertical 4 × 2 bands)."],
+  ["casework", "For 10 × 10 into 5 loops, either the outer ring is one loop, or the grid is cut fully across horizontally, or vertically (never both)."],
+  ["rec", "Ring case: the inside 8 × 8 into 4 loops. Same pattern, so 4 × 4 → 3, 6 × 6 → 9, 8 × 8 → 27."],
+  ["rec", "Horizontal cuts: stack full-width bands of even height. Band heights (in units of 2) add to 5, with 1, 1, 2, 5 ways to fill heights 2, 4, 6, 8. Adding over ordered height lists gives 28."],
+  ["", "Vertical: 28 by symmetry. Total 27 + 28 + 28 = <b>83</b>."],
+] });
+
+/* ----- 2026 AIME II ----- */
+AL("2026-II-1", { sk: ["seqs", "gcd"], tour: [
+  ["seqs", "An arithmetic sequence starting at 4 with step d has terms 4 + (n − 1)d. For 24 and 34 to appear, 20 and 30 must be positive multiples of d."],
+  ["gcd", "So d divides both 20 and 30, which means d divides gcd(20, 30) = 10: d = 1, 2, 5 or 10."],
+  ["seqs", "10th term = 4 + 9d. Add over the four d's: 4 · 4 + 9(1 + 2 + 5 + 10) = 16 + 162 = <b>178</b>."],
+] });
+AL("2026-II-2", { sk: ["rec", "comb"], tour: [
+  ["rec", "Build the path one square at a time. Each time the bug reaches a vertical line, it is at the bottom or top. Count the ways to cross one square from each starting level."],
+  ["rec", "Crossing a square, the bug can go along the bottom, the top, or the diagonal (bottom-left to top-right), and it may first use the vertical at its current line once. Working out the options shows each square multiplies the count the same way."],
+  ["comb", "The count multiplies across the 10 squares, giving N = 3¹⁰, so √N = 3⁵ = <b>243</b>."],
+] });
+AL("2026-II-3", { sk: ["coords", "area", "special"], tour: [
+  ["coords", "Put A at the origin, B = (b, 0), E = (0, 20). The 90° angles at A and E make AB and ED horizontal."],
+  ["special", "45° at B: BC = 14√2 is the hypotenuse of a 45-45-90 triangle with legs 14, so C = (b − 14, 14). 45° at D: D is 6 right of C (height 20 − 14 = 6), so D = (b − 8, 20)."],
+  ["shoelace", "Area = the 20 × b rectangle minus the notch with corners B, (b, 20), D, C. Shoelace on the notch (slide it left by b first): 164. So Area = 20b − 164."],
+  ["mod", "20b − 164 is a multiple of 16: 4b ≡ 4 mod 16, so b ≡ 1 mod 4."],
+  ["", "Same side of AE means C's x-coordinate b − 14 is positive, so b ≥ 15. b = 17, 21, …, 2025: (2025 − 17)/4 + 1 = <b>503</b>. (Skipping that clause gives the trap answer 505.)"],
+] });
+AL("2026-II-4", { sk: ["bases", "complement"], tour: [
+  ["bases", "f reads n's digits in base b = (largest digit) + 1. If n contains a 9, b = 10 and f(n) = n."],
+  ["bases", "If the largest digit is less than 9, b &lt; 10. A number with 2 or more digits then shrinks: its tens digit is worth b instead of 10. Single digits stay the same."],
+  ["complement", "Count numbers below 1000 containing a 9 by complement: 999 numbers minus those with no 9 (9³ − 1 = 728) = 271."],
+  ["", "Add the single digits 1 to 8: 271 + 8 = <b>279</b>."],
+] });
+AL("2026-II-5", { sk: ["comb", "prob"], tour: [
+  ["prob", "Same total C(n, 7) on both sides, so the counts must be equal: C(r, 4)C(b, 3) = C(r, 5)C(b, 2)."],
+  ["comb", "Use neighbor ratios: C(r, 5)/C(r, 4) = (r − 4)/5 and C(b, 3)/C(b, 2) = (b − 2)/3. So (b − 2)/3 = (r − 4)/5, i.e. 5b − 10 = 3r − 12, r = (5b + 2)/3."],
+  ["mod", "r is a whole number when 5b + 2 ≡ 0 mod 3, i.e. b ≡ 2 mod 3. With b ≥ 7: b = 8, 11, 14, 17, 20 → r = 14, 19, 24, 29, 34."],
+  ["", "n = r + b = 22, 30, 38, 46, 54. Sum <b>190</b>."],
+] });
+AL("2026-II-6", { sk: ["conics", "quad"], tour: [
+  ["conics", "Tangent circle centered at (4, 39) means r is a local closest or farthest distance to the parabola. Shift u = x − 4: parabola y = u²/2 − 2."],
+  ["quad", "Squared distance D = u² + (u²/2 − 41)². With w = u², D = w²/4 − 40w + 1681, a quadratic in w."],
+  ["quad", "D's turning points: u = 0 (D = 1681, r = 41) and the vertex w = 80 (D = 81, r = 9)."],
+  ["", "Sum 41 + 9 = <b>50</b>."],
+] });
+AL("2026-II-7", { sk: ["states", "rec"], tour: [
+  ["states", "Let P(a, b) = probability of success when Alice still needs a coins and Bob b. Each roll: Alice, Bob or Carol with ⅓ each; Carol ends it."],
+  ["states", "If one person is done, the other's rolls race only against Carol: P(1, 0) = ½, P(2, 0) = ¼. Otherwise P(a, b) = ⅓P(a − 1, b) + ⅓P(a, b − 1)."],
+  ["rec", "Fill the table: P(1, 1) = ⅓, P(2, 1) = ⅓(⅓ + ¼) = 7/36, P(2, 2) = ⅓(7/36 + 7/36) = 7/54."],
+  ["", "100 · 7 + 54 = <b>754</b>."],
+] });
+AL("2026-II-8", { sk: ["bisector", "poly"], tour: [
+  ["bisector", "Let AB = BC = s, AC = m, AI = t. A standard incenter fact: AI² = bc(σ − a)/σ, which here gives t² = s m²/(2s + m)."],
+  ["wordeq", "Perimeter ratio: 6(2s + m) = 125(m + 2t). Combine with the incenter fact and set x = t/m."],
+  ["poly", "You get a cubic 500x³ + 250x² − 250x − 119 = 0. Rational root test finds x = 7/10; the leftover quadratic has only negative roots."],
+  ["", "So m = 10j, t = 7j, and s = 245j. Smallest AB = <b>245</b>."],
+] });
+AL("2026-II-9", { sk: ["series", "divcount"], tour: [
+  ["series", "Each 1/(10^k − 1) = 10^(−k) + 10^(−2k) + …. Adding over k, the place 10^(−n) collects one 1 for every k dividing n: S = Σ d(n) 10^(−n)."],
+  ["series", "10¹⁰⁰S = Σ d(n)10^(100 − n) + a tail smaller than 1. Only n = 98, 99, 100 reach the last three digits."],
+  ["divcount", "d(98) = d(2 · 7²) = 6, d(99) = d(3² · 11) = 6, d(100) = d(2²5²) = 9."],
+  ["", "Last three digits: 6 · 100 + 6 · 10 + 9 = <b>669</b>."],
+] });
+AL("2026-II-10", { sk: ["bisector", "power", "tangent"], tour: [
+  ["bisector", "Angle bisector theorem: BD : CD = AB : AC = 200 : 225 = 8 : 9. So BD = 8k, CD = 9k."],
+  ["power", "B is outside ω, BD is tangent: BD² = BE · BA → BE = 64k²/200 = 8k²/25. Similarly CF = 81k²/225 = 9k²/25."],
+  ["", "AE and AF are integers exactly when 5 | k. AE > 0 and the triangle inequality give k &lt; 25: k = 5, 10, 15, 20, so BC = 17k = 85, 170, 255, 340. Sum <b>850</b>."],
+] });
+AL("2026-II-11", { sk: ["vieta", "identity"], tour: [
+  ["", "The 8 sign choices ±α ± β ± γ come in pairs S, −S. Exactly 7 values means exactly one pair collapses: some signed sum is 0. Pick signs with α + β + γ = 0, and let q = αβ + βγ + γα."],
+  ["identity", "α² + β² + γ² = (α + β + γ)² − 2q = −2q. And α²β² + β²γ² + γ²α² = q² − 2αβγ(α + β + γ) = q²."],
+  ["vieta", "Vieta on the cubic with roots α², β², γ²: sum = n/6, pair sum = n − 11. So −2q = n/6 and q² = n − 11."],
+  ["quad", "q = −n/12 → n²/144 = n − 11 → n² − 144n + 1584 = 0 → n = 132 or 12. Largest: <b>132</b>."],
+] });
+AL("2026-II-12", { sk: ["solid3d", "coords"], tour: [
+  ["solid3d", "Opposite edges 10 and 18, the rest 5√10. Place the vertices at (±5, 0, h) and (0, ±9, −h). A cross edge: 25 + 81 + 4h² = 250 → h = 6."],
+  ["coords", "Circumcenter S = (0, 0, z): equal distances 25 + (6 − z)² = 81 + (z + 6)² → z = −7/3."],
+  ["coords", "Face planes: 4y + 3z = 18 and 12x − 5z = 30 (and their mirror images). Incenter R = (0, 0, z) is equally far from both: (18 − 3z)/5 = (5z + 30)/13 → z = 21/16."],
+  ["", "RS = 21/16 + 7/3 = 175/48. Answer <b>223</b>."],
+] });
+AL("2026-II-13", { sk: ["casework", "primes"], tour: [
+  ["casework", "Each element of S needs a partner one away that's not in S, all different. Three in a row is impossible. Break S into independent pieces separated by gaps of 3 or more."],
+  ["patterns", "A chain x, x + 2, …, x + 2(k − 1) of k elements: once one element takes its right neighbor, all later ones must. Choices look like L…LR…R: k + 1 ways. A pair {x, x + 1} has 1 way (useless)."],
+  ["primes", "Counts multiply across pieces: 4040 = Π(kᵢ + 1) with |S| = Σkᵢ. Splitting a factor never makes the sum bigger, so use primes: 4040 = 2 · 2 · 2 · 5 · 101 → k = 1, 1, 1, 4, 100."],
+  ["", "|S| = 1 + 1 + 1 + 4 + 100 = <b>107</b>."],
+] });
+AL("2026-II-14", { sk: ["parity", "stars", "casework"], tour: [
+  ["parity", "a − b and a + b have the same parity, so the running value always has the parity of the running sum. An even term is subtracted exactly when an odd number of odd terms come before it."],
+  ["", "Final value 0 = 12 − 2 · (subtracted evens), so the subtracted evens total 6 and everything else totals 6. The count of odd terms is even: 2k."],
+  ["stars", "Measure in half-units and split the sequence into runs of evens between the odd terms. Count ways to fill the runs with generating functions or stars and bars."],
+  ["casework", "Case k = 1: 4 · 12 = 48. k = 2: 12 · 7 = 84. k = 3: 25 · 1 = 25. Total <b>157</b>."],
+] });
+AL("2026-II-15", { sk: ["mod", "casework"], tour: [
+  ["mod", "Work mod 3: values 1, 2, 3 become 1, −1, 0. A product term matters only when all three positions are nonzero."],
+  ["casework", "Split by z = number of 3's (zeros). The seven triples are the lines of a 7-point design: any two meet in exactly one point."],
+  ["casework", "z = 7: 1. z = 5: 42. z = 4: 56. z = 3: 42. z = 2: 168. z = 1: 84. z = 6 and z = 0: none."],
+  ["", "Total 1 + 42 + 56 + 42 + 168 + 84 = <b>393</b>."],
+] });
+/* AIME links: 2025 AIME I and II. Problem text lives in the Deep Dives (0643, 0649a, 0649b). */
+
+/* ----- 2025 AIME I ----- */
+AL("2025-I-1", { sk: ["bases", "gcd"], tour: [
+  ["bases", "Translate the numerals: 17_b = b + 7 and 97_b = 9b + 7."],
+  ["gcd", "b + 7 divides 9b + 7. Subtract 9(b + 7): it must also divide 9b + 7 − 9(b + 7) = −56. So b + 7 is a divisor of 56."],
+  ["", "b > 9 means b + 7 > 16. Divisors of 56 above 16: 28 and 56 → b = 21, 49. Sum <b>70</b>."],
+] });
+AL("2025-I-2", { sk: ["similar", "area"], tour: [
+  ["similar", "AB = 28, AC = 91. D and F are 1/7 of the way from A; E and G are 5/7 of the way. So DF ∥ EG ∥ BC, and triangles ADF, AEG, ABC are similar with ratio 1 : 5 : 7."],
+  ["similar", "Areas go as the square: 1 : 25 : 49. DEGF = 25 − 1 = 24 parts = 288, so one part is 12 and ABC = 49 · 12 = 588."],
+  ["area", "Reflecting through a midpoint keeps areas, so the triangles the heptagon adds outside ABC exactly make up for the pieces it cuts off (the Deep Dive shows each pair). The heptagon's area equals ABC's: <b>588</b>."],
+] });
+AL("2025-I-3", { sk: ["casework", "comb"], tour: [
+  ["casework", "Find head-counts c > v > s ≥ 1 with c + v + s = 9: (6, 2, 1), (5, 3, 1), (4, 3, 2). Three cases."],
+  ["comb", "For each, choose which players get chocolate, then which of the rest get vanilla: 9!/(c! v! s!). (6,2,1): 252. (5,3,1): 504. (4,3,2): 1260."],
+  ["", "N = 252 + 504 + 1260 = 2016 → <b>16</b>."],
+] });
+AL("2025-I-4", { sk: ["factor", "quad", "dioph"], tour: [
+  ["quad", "Treat 12x² − xy − 6y² as a quadratic and factor: (3x + 2y)(4x − 3y) = 0."],
+  ["dioph", "3x + 2y = 0: x = 2k, y = −3k. |y| ≤ 100 → |k| ≤ 33: 67 points. 4x − 3y = 0: x = 3k, y = 4k. |y| ≤ 100 → |k| ≤ 25: 51 points."],
+  ["", "(0, 0) is on both lines: 67 + 51 − 1 = <b>117</b>."],
+] });
+AL("2025-I-5", { sk: ["mod", "casework", "perm"], tour: [
+  ["mod", "22 = 2 × 11. Divisible by 11: the odd-place digits minus the even-place digits is a multiple of 11. Both halves sum to 36 total; the difference must be even, and ±22 is too big, so each half sums to 18."],
+  ["casework", "List the 4-digit sets from 1–8 that add to 18: there are 8 of them, and each contains exactly two even digits."],
+  ["perm", "Divisible by 2: the last digit (an even place) is even. For each split: choose the last digit from the 2 evens in the even-place set, arrange the other 3 even-place digits (3!) and the 4 odd-place digits (4!): 2 · 6 · 24 = 288."],
+  ["", "N = 8 · 288 = 2304. Difference 2304 − 2025 = <b>279</b>."],
+] });
+AL("2025-I-6", { sk: ["tangent", "pyth", "identity"], tour: [
+  ["tangent", "A circle touching both parallel sides makes the height a diameter: 6. Area 72 = (r + s)/2 · 6, so r + s = 24."],
+  ["tangent", "Tangent lengths from each corner are equal, so the two legs add up to the two bases: 2 · leg = 24, leg = 12."],
+  ["pyth", "Drop a height: overhang (r − s)/2 and leg 12. 12² = 6² + ((r − s)/2)², so (r − s)² = 432."],
+  ["identity", "r² + s² = ((r + s)² + (r − s)²)/2 = (576 + 432)/2 = <b>504</b>."],
+] });
+AL("2025-I-7", { sk: ["casework", "perm", "prob"], tour: [
+  ["prob", "Total pairings of 12 letters: 11 · 9 · 7 · 5 · 3 · 1 = 10395, all equally likely. The last word is the one with the largest first letter."],
+  ["casework", "Case 1: G starts the last word, paired with one of H–L (5 ways). The other 4 letters from H–L must each pair with a different letter from A–F: 6 · 5 · 4 · 3 = 360. Total 1800."],
+  ["casework", "Case 2: G is the second letter of the last word Y G. All of H–L must pair with letters below Y; only Y = F leaves 5 letters (A–E). 5! = 120."],
+  ["", "(1800 + 120)/10395 = 128/693. Answer <b>821</b>."],
+] });
+AL("2025-I-8", { sk: ["complex", "coords", "tangent"], tour: [
+  ["complex", "|z − w| is distance. First equation: circle centered (25, 20), radius 5. Second: z is equally far from (4 + k, 0) and (k, 3), so z lies on their perpendicular bisector."],
+  ["coords", "Midpoint (k + 2, 3/2), direction (−4, 3). The bisector: 8x − 6y − 8k − 7 = 0."],
+  ["tangent", "Exactly one solution means the line is tangent: distance from center = radius. |200 − 120 − 8k − 7|/10 = 5 → |73 − 8k| = 50."],
+  ["", "k = 23/8 or 123/8, sum 73/4. Answer <b>77</b>."],
+] });
+AL("2025-I-9", { sk: ["coords", "quad"], tour: [
+  ["coords", "Rotating by 60° is the same as reflecting across the y-axis (the parabola doesn't change) and then across the line at 120°, y = −√3x."],
+  ["coords", "So a point of the parabola sitting on the line y = −√3x is unchanged by the rotation: it lies on both curves."],
+  ["quad", "x² − 4 = −√3x → x² + √3x − 4 = 0 → x = (−√3 ± √19)/2. Fourth quadrant: x = (√19 − √3)/2 > 0."],
+  ["", "y = −√3x = (3 − √57)/2. a + b + c = 3 + 57 + 2 = <b>62</b>."],
+] });
+AL("2025-I-10", { sk: ["comb", "casework", "primes"], tour: [
+  ["perm", "Row 1: 9! ways. Call the three groups of numbers in row 1's blocks B1, B2, B3."],
+  ["casework", "Each block's rows 2–3 must hold the other two groups. Let x = how many of B1 go to block 2's row 2. The rest of row 2 is forced by x."],
+  ["comb", "Choices: C(3, x)³. Add x = 0..3: 1 + 27 + 27 + 1 = 56. Then arrange each of the 6 block-rows: 3! each → 6⁶."],
+  ["primes", "9! · 56 · 6⁶ = 2¹⁶ · 3¹⁰ · 5 · 7². Answer 2·16 + 3·10 + 5·1 + 7·2 = <b>81</b>."],
+] });
+AL("2025-I-11", { sk: ["funcs", "vieta"], tour: [
+  ["funcs", "The sawtooth repeats every 4, and |y| ≤ 1 forces 0 ≤ x = 34y² ≤ 34. On rising piece n, y = x − 4n; on falling piece n, y = 4n + 2 − x."],
+  ["vieta", "Substituting x = 34y² gives a quadratic for each piece. You only need the sum of its roots: 1/34 on each rising piece, −1/34 on each falling piece."],
+  ["funcs", "Rising pieces n = 0..8 count fully (9/34). Falling pieces n = 0..7 count fully (−8/34). The last falling piece only keeps one root: (−1 + 5√185)/68."],
+  ["", "Sum = (1 + 5√185)/68. Answer 1 + 5 + 185 + 68 = <b>259</b>."],
+] });
+AL("2025-I-12", { sk: ["factor", "solid3d", "area"], tour: [
+  ["factor", "Factor each inequality: x − yz &lt; y − zx ⟺ (x − y)(1 + z) &lt; 0, and y − zx &lt; z − xy ⟺ (y − z)(1 + x) &lt; 0."],
+  ["solid3d", "The finite region is where x &gt; −1 and x &lt; y &lt; z on the plane x + y + z = 75. Its corners: (25, 25, 25), (−1, −1, 77), (−1, 38, 38)."],
+  ["pyth", "Side lengths 13√6, 39√2, 26√6. Check: (13√6)² + (39√2)² = (26√6)², a right triangle."],
+  ["area", "Area = ½ · 13√6 · 39√2 = 507√3. Answer <b>510</b>."],
+] });
+AL("2025-I-13", { sk: ["ev", "geoprob"], tour: [
+  ["ev", "Regions = 1 + (number of segments) + (number of crossings inside). Use linearity: expected crossings = sum over pairs of P(they cross)."],
+  ["geoprob", "A random chord crosses 1 diameter (neighbor quadrants, 4 of 6 pairs) or 2 (opposite, 2 of 6): average 4/3. 25 chords: 100/3."],
+  ["ev", "Two random chords cross with probability 17/36 (casework on their quadrant pairs). C(25, 2) = 300 pairs: 425/3. Plus 1 for the diameters: 176 crossings."],
+  ["", "Regions = 1 + 27 + 176 = <b>204</b>."],
+] });
+AL("2025-I-14", { sk: ["trig", "special"], tour: [
+  ["trig", "Law of Cosines in ABC: AC² = 14² + 7² − 14 · 7 = 147, AC = 7√3. In AED: AD = 13√3. Both are 30-60-90 triangles."],
+  ["trig", "Bound the sum: BX + EX ≥ BE, and AX + CX + DX ≥ the Fermat sum of triangle ACD. cos∠CAD = 1/7 gives area 78√3 and Fermat sum 19√3."],
+  ["trig", "∠BAE = 60° + ∠CAD, so cos∠BAE = −11/14 and BE² = 196 + 676 + 572 = 1444, BE = 38."],
+  ["", "Both bounds are reached at the same point. Minimum 38 + 19√3: <b>60</b>."],
+] });
+AL("2025-I-15", { sk: ["euler", "mod", "casework"], tour: [
+  ["mod", "Cubes of numbers not divisible by 3 are ±1 mod 9. So three such cubes never sum to 0 mod 9, and neither do one of them plus two multiples of 3."],
+  ["euler", "Key fact: unit cubes mod 3⁷ are all different for units up to 729, so they hit every remainder ≡ ±1 mod 9 exactly once."],
+  ["casework", "Two units + one multiple of 3: pick a and c freely, and exactly one b works: 3 · 486 · 243 = 354294."],
+  ["casework", "All multiples of 3: factor out 27 and repeat the count at size 81: 729 · 729 = 531441."],
+  ["", "N = 885735 → <b>735</b>."],
+] });
+
+/* ----- 2025 AIME II ----- */
+AL("2025-II-1", { sk: ["heron", "area"], tour: [
+  ["", "Put the line on a number line with A = 0: F = 73, C = 26, E = 57, D = 40, B = 18. So CD = 14 and BE = 39."],
+  ["heron", "Triangle CGD has sides 40, 30, 14. Heron: s = 42, Area = √(42 · 2 · 12 · 28) = 168. Its height from G to the line is 2 · 168/14 = 24."],
+  ["area", "BGE has base BE = 39 on the same line and the same height 24: Area = ½ · 39 · 24 = <b>468</b>."],
+] });
+AL("2025-II-2", { sk: ["mod", "divcount"], tour: [
+  ["mod", "Work mod n + 2, where n ≡ −2. Then 3(n + 3)(n² + 9) ≡ 3 · 1 · 13 = 39."],
+  ["divcount", "So n + 2 divides 39. Divisors of 39: 1, 3, 13, 39. n positive means n + 2 ≥ 3: n = 1, 11, 37."],
+  ["", "Sum 1 + 11 + 37 = <b>49</b>."],
+] });
+AL("2025-II-3", { sk: ["casework"], tour: [
+  ["casework", "Color the 4 inner edges (a cross) first: 16 ways. Each square then sees 0, 1 or 2 red inner edges."],
+  ["casework", "A square with 0 or 2 red inner edges has 1 way to finish its 2 outer edges; with exactly 1 red inner edge it has 2 ways."],
+  ["casework", "Going around the cross, each square sits between two neighboring inner edges. Count by how many “changes” there are around the loop: 0 changes (2 colorings) → 1 each, 2 changes (12 colorings) → 4 each, 4 changes (2 colorings) → 16 each."],
+  ["", "2 · 1 + 12 · 4 + 2 · 16 = 2 + 48 + 32 = <b>82</b>."],
+] });
+AL("2025-II-4", { sk: ["logs", "series"], tour: [
+  ["logs", "Each factor is log_k(5^(k² − 1)) / log_(k+1)(5^(k² − 4)) = (k² − 1)/(k² − 4) · log_k 5 / log_(k+1) 5."],
+  ["logs", "Change of base: log_k 5 / log_(k+1) 5 = ln(k + 1)/ln k."],
+  ["series", "Telescope both parts. ∏ ln(k + 1)/ln k from 4 to 63 = ln 64/ln 4 = 3. ∏ (k − 1)(k + 1)/((k − 2)(k + 2)) splits into ∏(k − 1)/(k − 2) = 62/2 = 31 and ∏(k + 1)/(k + 2) = 5/65 = 1/13."],
+  ["", "Product = 3 · 31/13 = 93/13. Answer <b>106</b>."],
+] });
+AL("2025-II-5", { sk: ["inscribed", "angles"], tour: [
+  ["similar", "The midpoint triangle DEF has the same angles as ABC: 84° at D, 60° at E, 36° at F."],
+  ["inscribed", "Inscribed angle = half the arc. Arc EF = 168°, arc FD = 120°, arc DE = 72°."],
+  ["angles", "DF ∥ AC, so ∠FDB = ∠C = 36°, making arc FG = 72°. For arc HJ, A is outside the circle, so ∠A is half the difference of the far and near arcs: 84° = (arc F→G→D→E − arc HJ)/2 = (72° + 48° + 72° − arc HJ)/2, so arc HJ = 24°. (Arc GD = 48° is what is left of arc FD.)"],
+  ["", "72 + 2 · 24 + 3 · 72 = 72 + 48 + 216 = <b>336</b>."],
+] });
+AL("2025-II-6", { sk: ["coords", "area"], tour: [
+  ["coords", "A = (0, 0), B = (6, 0). ω₂ touches ω₁ at B with radius 15, so its center is (−9, 0), C = (−24, 0) and D = (0, 12)."],
+  ["coords", "Rectangle corners (±a, ±b) with a² + b² = 36. Top side is near D, left side near C."],
+  ["area", "Area DGF = a(12 − b). Area CHG = b(24 − a). Equal: 12a = 24b, so a = 2b. Then 5b² = 36."],
+  ["", "Rectangle area = 4ab = 8b² = 288/5. Answer <b>293</b>."],
+] });
+AL("2025-II-7", { sk: ["pie", "divcount"], tour: [
+  ["divcount", "2025 = 3⁴ · 5². Divisors are 3^i 5^j: 15 of them. The lcm is 2025 exactly when some chosen divisor has i = 4 and some has j = 2."],
+  ["pie", "Inclusion–exclusion on subsets: all 2¹⁵, minus those missing every i = 4 divisor (2¹²), minus those missing every j = 2 divisor (2¹⁰), plus those missing both groups (2⁸)."],
+  ["", "27904/32768 = 109/128. Answer <b>237</b>."],
+] });
+AL("2025-II-8", { sk: ["mod", "casework"], tour: [
+  ["mod", "Greedy takes q quarters and leaves r = N mod 25, made with dimes and pennies. A better answer must use fewer quarters."],
+  ["casework", "Using one fewer quarter means making r + 25. For r = 5–9 and 15–19, that saves 3 coins: greedy fails. For other r it's worse."],
+  ["casework", "Failures: N = 25q + r, q ≥ 1, r in those 10 values: q = 1..39, so 390 failures."],
+  ["", "1000 − 390 = <b>610</b>."],
+] });
+AL("2025-II-9", { sk: ["unitcirc", "casework"], tour: [
+  ["unitcirc", "f = 0 when 7 sin 5x is a whole number k from −7 to 7. Over 0 &lt; x &lt; 2π, 5x runs through 5 full periods."],
+  ["casework", "k = ±7: 5 times each. k = 0: 9 times (endpoints excluded). The other 12 values: 10 times each. n = 139."],
+  ["trigid", "Tangent points need f′ = 0. f′ = 35π cos(7π sin 5x) cos 5x, and at zeros the first factor is ±1, so cos 5x = 0: the 10 points with k = ±7. t = 10."],
+  ["", "n + t = <b>149</b>."],
+] });
+AL("2025-II-10", { sk: ["stars", "comb"], tour: [
+  ["", "Occupied = 1, empty = 0: no 111. Occupied chairs form blocks of 1 or 2. With j blocks of 2 there are 8 − j blocks."],
+  ["stars", "The 8 empty chairs make 9 gaps; put each block in its own gap: C(9, 8 − j). Choose which blocks are pairs: C(8 − j, j)."],
+  ["comb", "j = 0..4: 9 + 252 + 1260 + 1260 + 126 = 2907."],
+  ["", "N mod 1000 = <b>907</b>."],
+] });
+AL("2025-II-11", { sk: ["gcd", "casework"], tour: [
+  ["", "All 12 segments equal means one step size k from 1 to 12."],
+  ["gcd", "Step k splits the 24 vertices into d = gcd(24, k) loops of 24/d vertices. Each even loop can be matched 2 ways, an odd loop 0."],
+  ["casework", "k = 1..11: 2, 4, 8, 16, 2, 64, 2, 0, 8, 4, 2. k = 12: 1."],
+  ["", "Total <b>113</b>."],
+] });
+AL("2025-II-12", { sk: ["trig", "quad"], tour: [
+  ["trig", "Spokes xᵢ = A₁Aᵢ. Area 1 = ½xᵢxᵢ₊₁ sin θ with sin θ = 5/13, so every neighboring product is 26/5. Spokes alternate a, b with ab = 26/5."],
+  ["trig", "Law of Cosines for each outer side: a² + b² − 2ab(12/13) = S² − 20 where S = a + b."],
+  ["quad", "Perimeter: S + 9√(S² − 20) = 20. Square: 4S² + 2S − 101 = 0 → S = (9√5 − 1)/4."],
+  ["", "9 + 5 + 1 + 4 = <b>19</b>."],
+] });
+AL("2025-II-13", { sk: ["recseq", "crt", "euler"], tour: [
+  ["recseq", "For x = m/n, the next term is (m² − mn + n²)/(3mn). Numerator + denominator before reducing is (m + n)², and it always reduces by exactly 3."],
+  ["recseq", "So s = m + n follows s → s²/3. With s = 3t: t → t², t₁ = 12. s₂₀₂₅ = 3 · 12^(2^2024)."],
+  ["crt", "Split 1000 = 8 · 125. Mod 8 it's 0."],
+  ["euler", "Mod 125: φ(125) = 100, so reduce 2^2024 mod 100 = 16. 12¹⁶ ≡ 41, times 3 = 123."],
+  ["crt", "Glue: ≡ 0 mod 8 and 123 mod 125 → <b>248</b>."],
+] });
+AL("2025-II-14", { sk: ["coords", "area", "special"], tour: [
+  ["coords", "A = (0, 0), B = (2p, 0), C = (0, 2q), p² + q² = 361. AK = BK puts K above the midpoint of AB: K = (p, k), k² = 196 − p². Likewise L = (l, q)."],
+  ["coords", "KL = 14 simplifies to pl + qk = 98. p = 13 works: AB = 26, AC = 16√3."],
+  ["special", "AK = AL = KL = 14 makes AKL equilateral: area 49√3."],
+  ["area", "BKLC = ABC − ABK − ACL − AKL = (208 − 39 − 16 − 49)√3 = <b>104</b>√3."],
+] });
+AL("2025-II-15", { sk: ["poly", "vieta"], tour: [
+  ["poly", "With minimum value m, P(x) − mx ≥ 0 for x &gt; 0 and equals 0 at both minimum points. So P(x) − mx = (x² − sx + p)²: two double roots."],
+  ["vieta", "Match coefficients: 2s = 188 + k, s² + 2p = 10116 + 188k, p² = 127008k."],
+  ["poly", "Eliminate s: (640 + 47k − k²/8)² = 127008k. With k = 2j², roots j = 2, 4, 10, 16 → k = 8, 32, 200, 512."],
+  ["", "k = 512 gives p &lt; 0, impossible. Sum 8 + 32 + 200 = <b>240</b>."],
+] });
+/* AIME links: 2024 AIME I and II. Problem text lives in the Deep Dives (0642, 0647, 0648). */
+
+/* ----- 2024 AIME I ----- */
+AL("2024-I-1", { sk: ["wordeq", "systems"], tour: [
+  ["wordeq", "Time = distance ÷ speed. In hours: 9/s + t/60 = 4 and 9/(s + 2) + t/60 = 2.4."],
+  ["systems", "Subtract: the coffee time cancels. 9/s − 9/(s + 2) = 1.6 → 18 = 1.6 s(s + 2) → s² + 2s − 11.25 = 0 → s = 2.5. Then t/60 = 4 − 3.6 = 0.4, t = 24."],
+  ["", "At s + ½ = 3 km/h the walk takes 3 hours = 180 minutes. Plus 24: <b>204</b>."],
+] });
+AL("2024-I-2", { sk: ["logs"], tour: [
+  ["logs", "Power rule: log_x(y^x) = x log_x y = 10 and log_y(x^(4y)) = 4y log_y x = 10."],
+  ["logs", "log_x y and log_y x are reciprocals. Multiply the two equations: 4xy · (log_x y · log_y x) = 100, and that product of logs is 1."],
+  ["", "4xy = 100, xy = <b>25</b>."],
+] });
+AL("2024-I-3", { sk: ["patterns", "mod"], tour: [
+  ["patterns", "Label each pile size W (player to move wins) or L. 0 is L. A pile is W if a move (−1 or −4) reaches an L pile."],
+  ["patterns", "Fill the table: 0 L, 1 W, 2 L, 3 W, 4 W, 5 L, 6 W, 7 L, 8 W, 9 W, 10 L, …. The pattern repeats every 5: L exactly at n ≡ 0 or 2 mod 5."],
+  ["mod", "Bob wins when n is L. From 1 to 2024: multiples of 5 (404) plus numbers ≡ 2 mod 5 (405)."],
+  ["", "404 + 405 = <b>809</b>."],
+] });
+AL("2024-I-4", { sk: ["condprob", "comb"], tour: [
+  ["comb", "Draws with exactly k of Jen's numbers: C(4, k)C(6, 4 − k). k = 2: 6 · 15 = 90. k = 3: 4 · 6 = 24. k = 4: 1."],
+  ["condprob", "“Given a prize” shrinks the world to draws with at least 2 matches: 90 + 24 + 1 = 115. Only 1 of those is the grand prize."],
+  ["", "1/115. Answer <b>116</b>."],
+] });
+AL("2024-I-5", { sk: ["coords", "cyclic"], tour: [
+  ["coords", "D at the origin, line as the x-axis: A = (0, −16), E = (x, 0), H = (x, 17), G = (x + 184, 17)."],
+  ["cyclic", "A, D, H, G on one circle: the center is equally far from all four. It lies on the perpendicular bisector of AD (y = −8) and of HG (x = x + 92)."],
+  ["coords", "Distance to A = distance to H: (x + 92)² + 8² = 92² + 25² → x² + 184x = 561 → x = 3."],
+  ["", "CE = DC − DE = 107 − 3 = <b>104</b>."],
+] });
+AL("2024-I-6", { sk: ["stars", "comb"], tour: [
+  ["", "A path is a string of 8 R's and 8 U's. Four turns means five runs: R U R U R or U R U R U."],
+  ["stars", "For R U R U R: three positive R runs adding to 8 (C(7, 2) = 21 ways) and two positive U runs adding to 8 (C(7, 1) = 7 ways)."],
+  ["comb", "21 · 7 = 147, doubled for the other pattern: <b>294</b>."],
+] });
+AL("2024-I-7", { sk: ["complex", "polar", "trigid"], tour: [
+  ["polar", "|z| = 4 leaves only the angle: z = 4(cos θ + i sin θ), and 1/z = (cos θ − i sin θ)/4."],
+  ["complex", "Real part of (75 + 117i)z is 300cos θ − 468 sin θ. Real part of (96 + 144i)/z is 24cos θ + 36 sin θ. Total 324cos θ − 432 sin θ = 108(3cos θ − 4 sin θ)."],
+  ["trigid", "a cos θ + b sin θ has largest value √(a² + b²): √(9 + 16) = 5."],
+  ["", "108 · 5 = <b>540</b>."],
+] });
+AL("2024-I-8", { sk: ["bisector", "tangent", "systems"], tour: [
+  ["tangent", "A chain of n circles of radius r along BC: BC = r · w + 2r(n − 1), where w depends only on the angles at B and C (the corner circles' tangent distances)."],
+  ["systems", "Big chain: BC = 34w + 476. Small chain: BC = w + 4046. Subtract: 33w = 3570, w = 1190/11, BC = 45696/11."],
+  ["bisector", "The incircle is the n = 1 chain: BC = R · w. R = 45696/1190 = 192/5."],
+  ["", "192 + 5 = <b>197</b>."],
+] });
+AL("2024-I-9", { sk: ["conics", "unitcirc"], tour: [
+  ["conics", "Rhombus diagonals cross at O and are perpendicular. BD² = 4 · OB². Write A = a(cos t, sin t), B = b(−sin t, cos t)."],
+  ["unitcirc", "On the hyperbola: 1/a² = cos²t/20 − sin²t/24 and 1/b² = sin²t/20 − cos²t/24. Add: 1/a² + 1/b² = 1/20 − 1/24 = 1/120."],
+  ["", "1/a² &gt; 0, so b² &gt; 120 and BD² &gt; 480, getting arbitrarily close. Answer <b>480</b>."],
+] });
+AL("2024-I-10", { sk: ["power", "tangent", "trig"], tour: [
+  ["trig", "Law of Cosines: cos A = 11/25, cos C = 13/15."],
+  ["tangent", "Tangent-chord angle: ∠DBC = ∠DCB = ∠A, and DB = DC. Half of BC = DB cos A → DB = 225/22."],
+  ["trig", "∠ABD = 180° − C. Law of Cosines in ABD: AD = 325/22."],
+  ["power", "Power of D: DB² = DP · DA → DP = 2025/286. AP = AD − DP = 100/13. Answer <b>113</b>."],
+] });
+AL("2024-I-11", { sk: ["casework", "pie"], tour: [
+  ["casework", "Split by the number of blue corners b. b ≥ 5: impossible. b = 0: 1 coloring. b = 1, 2, 3: at most 6 rotations are blocked, 7 exist, so all 92 work."],
+  ["casework", "b = 4: blues must map exactly onto reds. Half-turn: 16 sets. Quarter-turns: 4 sets. Odd rotations: 2 sets. These don't overlap: 22."],
+  ["prob", "Good = 1 + 92 + 22 = 115 of 256."],
+  ["", "115/256: answer <b>371</b>."],
+] });
+AL("2024-I-12", { sk: ["funcs", "absval"], tour: [
+  ["absval", "h(t) = 4|‖t| − ½| − ¼| is a W shape between 0 and 1: values 1, 0, 1, 0, 1 at |t| = 0, ¼, ½, ¾, 1."],
+  ["funcs", "y = h(sin 2πx) sweeps fully between 0 and 1 sixteen times as x goes 0 → 1. x = h(cos 3πy) sweeps 24 times as y goes 0 → 1."],
+  ["funcs", "Each up-down sweep crosses each left-right sweep once: 16 · 24 = 384. The corner (1, 1) adds one extra crossing."],
+  ["", "<b>385</b>."],
+] });
+AL("2024-I-13", { sk: ["euler", "mod", "crt"], tour: [
+  ["euler", "p | n⁴ + 1 means n⁸ ≡ 1 but n⁴ ≢ 1: n has order 8 mod p, so 8 divides p − 1. Smallest such prime: 17."],
+  ["mod", "Solutions mod 17: n ≡ 2, 8, 9, 15 (check 2⁴ = 16 ≡ −1)."],
+  ["crt", "Lift each to mod 289 with n = a + 17k and solve the linear condition for k: 8 + 17 · 6 = 110 works; the others give 155, 134, 179."],
+  ["", "Smallest: <b>110</b>."],
+] });
+AL("2024-I-14", { sk: ["solid3d", "heron", "volume"], tour: [
+  ["solid3d", "Equal opposite edges: the tetrahedron sits inside a box using face diagonals. a² + b² = 41, a² + c² = 80, b² + c² = 89 → box 4 × 5 × 8."],
+  ["volume", "Volume = box − 4 corner pyramids = 160 − 4 · 160/6 = 160/3."],
+  ["heron", "All faces have sides √41, √80, √89. Heron (squared form): area = 6√21. Total surface 24√21."],
+  ["volume", "V = ⅓ · r · (surface): 160/3 = 8√21 r → r = 20√21/63. Answer <b>104</b>."],
+] });
+AL("2024-I-15", { sk: ["vieta", "poly", "amgm"], tour: [
+  ["vieta", "ab + bc + ca = 27 and abc = 23. The smallest sphere for a box has r² = (a² + b² + c²)/4 = (s² − 54)/4 with s = a + b + c. Maximize s."],
+  ["amgm", "The extreme s happens when two sides are equal. Set a = b: a² + 46/a = 27 → a³ − 27a + 46 = 0."],
+  ["poly", "a = 2 is a root: (a − 2)(a² + 2a − 23) = 0. Box 2, 2, 23/4 gives s = 39/4, the larger option."],
+  ["", "r² = (1521/16 − 54)/4 = 657/64. Answer <b>721</b>."],
+] });
+
+/* ----- 2024 AIME II ----- */
+AL("2024-II-1", { sk: ["pie", "systems"], tour: [
+  ["", "Everyone owns candy hearts, so look only at ring, clubs and spade. Owning exactly 2 of the four things means exactly 1 of these three (437 people); exactly 3 of four means 2 of three (234); all four means all three (w, the goal)."],
+  ["pie", "Adding the three item counts counts each person once per item: 195 + 367 + 562 = 1124 = 1 · 437 + 2 · 234 + 3w."],
+  ["", "1124 = 437 + 468 + 3w → 3w = 219 → w = <b>73</b>."],
+] });
+AL("2024-II-2", { sk: ["casework"], tour: [
+  ["casework", "The median isn't in the list, so the length is even (an odd list's median is one of its items). 9 appears at least twice."],
+  ["casework", "Length 4: two 9s plus two different numbers adding to 12. Sorted, the median is the average of the middle two; only 5, 7, 9, 9 has a median (8) that's a whole number not in the list."],
+  ["casework", "Length 6 or more forces too many small items or a second mode; it fails."],
+  ["", "25 + 49 + 81 + 81 = <b>236</b>."],
+] });
+AL("2024-II-3", { sk: ["digits", "stars"], tour: [
+  ["digits", "Cells a b c / d e f. abc + def = 999 forces each column to add to 9 with no carry: d = 9 − a, e = 9 − b, f = 9 − c."],
+  ["digits", "Columns: 10(a + b + c) + (d + e + f) = 99 → 10S + 27 − S = 99 → S = a + b + c = 8."],
+  ["stars", "Digit triples adding to 8 (all ≤ 9 automatically): C(10, 2) = <b>45</b>."],
+] });
+AL("2024-II-4", { sk: ["logs", "systems"], tour: [
+  ["logs", "Let a = log₂x, b = log₂y, c = log₂z. The equations become a − b − c = ½, b − a − c = ⅓, c − a − b = ¼."],
+  ["systems", "Add all three: −(a + b + c) = 13/12. Then a = −7/24, b = −9/24, c = −10/24 (add each equation to the sum)."],
+  ["logs", "log₂(x⁴y³z²) = 4a + 3b + 2c = −75/24 = −25/8."],
+  ["", "|−25/8| → 25 + 8 = <b>33</b>."],
+] });
+AL("2024-II-5", { sk: ["similar"], tour: [
+  ["similar", "Each hexagon side cuts a corner off the big triangle, parallel to the opposite side, so each corner triangle is similar to the big one."],
+  ["similar", "In each corner triangle the hexagon side s matches one side of the big triangle: the scale factors are s/200, s/240, s/300."],
+  ["similar", "Walk along the side of length 300: corner piece + s + corner piece. That gives 300 = s + 300s/200 + 300s/240 → 1 = s(1/300 + 1/200 + 1/240)."],
+  ["", "1/300 + 1/200 + 1/240 = 1/80, so s = <b>80</b>."],
+] });
+AL("2024-II-6", { sk: ["bij", "bases"], tour: [
+  ["bij", "Sets B with largest element a: a is in, each of 1..a − 1 in or out: 2^(a−1) sets."],
+  ["bases", "Bob's count = Σ 2^(a−1) over a in A, all different powers of 2. That's binary: 2024 = 11111101000₂ = 2¹⁰ + 2⁹ + 2⁸ + 2⁷ + 2⁶ + 2⁵ + 2³."],
+  ["", "A = {11, 10, 9, 8, 7, 6, 4}, sum <b>55</b>."],
+] });
+AL("2024-II-7", { sk: ["mod", "digits"], tour: [
+  ["digits", "Digits a b c d. Changing a to 1 gives N − 1000(a − 1), and similarly for the others."],
+  ["mod", "Mod 7: 1000 ≡ 6, 100 ≡ 2, 10 ≡ 3. So N ≡ 6(a − 1) ≡ 2(b − 1) ≡ 3(c − 1) ≡ (d − 1). Call it r; consistency gives r ≡ 3."],
+  ["mod", "Then a − 1 ≡ 4, b − 1 ≡ 5, c − 1 ≡ 1, d − 1 ≡ 3 mod 7. Largest digits: a = 5, b = 6, c = 9, d = 4."],
+  ["", "N = 5694: 5 + 694 = <b>699</b>."],
+] });
+AL("2024-II-8", { sk: ["solid3d", "similar", "tangent"], tour: [
+  ["solid3d", "Slice through the axis: the sphere is a circle of radius 11, the donut's tube a circle of radius 3 whose center T is 6 from the axis."],
+  ["tangent", "Tangent circles: centers and touch point on one line. Inside: OT = 11 − 3 = 8. Outside: OT = 11 + 3 = 14."],
+  ["similar", "The touch point is on ray OT at distance 11 from O. Its distance from the axis scales: rᵢ = 6 · 11/8 = 33/4, rₒ = 6 · 11/14 = 33/7."],
+  ["", "33/4 − 33/7 = 99/28. Answer <b>127</b>."],
+] });
+AL("2024-II-9", { sk: ["casework", "complement"], tour: [
+  ["casework", "Give each row and each column a color. A chip can sit only where row color = column color, and “can't add more” means every such cell is filled."],
+  ["casework", "If rows use both colors and columns use both colors, every row and column really has chips: (2⁵ − 2)² = 900."],
+  ["complement", "If all rows share one color, all columns must too (or you could add a chip): 2 more grids."],
+  ["", "900 + 2 = <b>902</b>."],
+] });
+AL("2024-II-10", { sk: ["bisector", "pyth", "power"], tour: [
+  ["bisector", "Euler's formula for the incenter: OI² = R(R − 2r) = 13 · 1 = 13."],
+  ["pyth", "IA ⊥ OI: AI² = OA² − OI² = 169 − 13 = 156."],
+  ["bisector", "Line AI hits the circumcircle again at M, the arc midpoint; OI ⊥ AM makes I the midpoint of AM. M is also the center of a circle through I and the excenter J, so AJ = 3 · AI."],
+  ["power", "AB · AC = AI · AJ = 3 · 156 = <b>468</b>."],
+] });
+AL("2024-II-11", { sk: ["identity", "factor", "pie"], tour: [
+  ["identity", "The expression is pq − 3r with p = a + b + c = 300, q = ab + bc + ca, r = abc. So 100q − r = 2,000,000."],
+  ["factor", "a = b = c = 100 works, so shift by 100: (a − 100)(b − 100)(c − 100) = r − 100q + 2,000,000 = 0. One of them is 100."],
+  ["pie", "a = 100: 201 triples, same for b and c. Overlaps are all just (100, 100, 100): 3 · 201 − 3 + 1 = <b>601</b>."],
+] });
+AL("2024-II-12", { sk: ["coords", "unitcirc"], tour: [
+  ["coords", "Every unit ladder is x/cos t + y/sin t = 1. AB is t = 60°."],
+  ["coords", "Ladders near 60° cross AB near one special point; the limit of those crossings is the only point of AB no other ladder reaches."],
+  ["unitcirc", "That limit point is (cos³ t, sin³ t) at t = 60°: (1/8, 3√3/8)."],
+  ["", "OC² = 1/64 + 27/64 = 7/16. Answer <b>23</b>."],
+] });
+AL("2024-II-13", { sk: ["unity", "polar", "complex"], tour: [
+  ["complex", "Each factor is x² − 2x + 2 at x = ωᵏ, which factors as (x − (1 + i))(x − (1 − i))."],
+  ["unity", "∏ over all 13th roots of (a − ωᵏ) = a¹³ − 1. So the product = ((1 + i)¹³ − 1)((1 − i)¹³ − 1)."],
+  ["polar", "1 + i has length √2 at 45°: (1 + i)² = 2i, so (1 + i)¹³ = (2i)⁶(1 + i) = −64 − 64i."],
+  ["", "(−65 − 64i)(−65 + 64i) = 65² + 64² = 8321 → <b>321</b>."],
+] });
+AL("2024-II-14", { sk: ["bases", "crt", "primes"], tour: [
+  ["bases", "n = d₁b + d₀ = s² with s = d₁ + d₀. Subtract: s(s − 1) = d₁(b − 1). So each b-eautiful number matches an s from 2 to b − 1 with (b − 1) | s(s − 1)."],
+  ["crt", "s(s − 1) divisible by m = b − 1: for each prime power in m, s ≡ 0 or 1. By CRT that's 2^k choices of s mod m, where k = number of distinct primes. Remove s = 1: 2^k − 1."],
+  ["primes", "Need 2^k − 1 > 10, so k ≥ 4. Smallest m with 4 primes: 2 · 3 · 5 · 7 = 210."],
+  ["", "b = <b>211</b>."],
+] });
+AL("2024-II-15", { sk: ["polygons", "casework", "unitcirc"], tour: [
+  ["polygons", "Sides and diagonals of a regular 12-gon point in 12 directions. A rectangle uses two perpendicular directions: 6 pairs, of 2 types."],
+  ["unitcirc", "Rotate so the two directions are vertical and horizontal. The chords sit at levels given by cosines (cos 15°, cos 45°, cos 75° or 0, ½, √3/2), and each chord only reaches so far."],
+  ["casework", "Count corner pairs where both chords reach: 54 rectangles of the first type, 51 of the second."],
+  ["", "3 · 54 + 3 · 51 = <b>315</b>."],
+] });
+/* AIME links: 2023 AIME I and II. Problems restated in our own words (same math); official wording on AoPS.
+   Every answer was checked by computer. */
+
+/* ----- 2023 AIME I ----- */
+AL("2023-I-1", { title: "Men opposite women", topic: "Probability", ans: 191,
+  p: "Five men and nine women stand in random order at 14 equally spaced spots around a circle. The probability that every man stands directly across the circle from a woman is m/n in lowest terms. Find m + n.",
+  sk: ["comb", "prob"], tour: [
+  ["", "The 14 spots form 7 pairs of opposite spots. “Every man faces a woman” means no pair holds two men, so the 5 men are in 5 different pairs."],
+  ["comb", "Count men's spot sets: choose 5 of the 7 pairs (C(7, 5) = 21), then one spot in each (2⁵ = 32): 672. All ways to place the men: C(14, 5) = 2002."],
+  ["prob", "672/2002 = 48/143. Answer <b>191</b>."],
+] });
+AL("2023-I-2", { title: "Two log equations in b and n", topic: "Logarithms", ans: 881,
+  p: "Positive real numbers b ≠ 1 and n satisfy √(log_b n) = log_b √n and b · log_b n = log_b(bn). Then n = j/k in lowest terms. Find j + k.",
+  sk: ["logs"], tour: [
+  ["logs", "Let L = log_b n. log_b √n = L/2, so √L = L/2. Square: L = L²/4, so L = 0 or L = 4."],
+  ["logs", "Second equation: bL = log_b b + log_b n = 1 + L. L = 0 gives 0 = 1, impossible. So 4b = 5, b = 5/4."],
+  ["", "n = b⁴ = 625/256. Answer 625 + 256 = <b>881</b>."],
+] });
+AL("2023-I-3", { title: "Forty lines and their crossings", topic: "Counting", ans: 607,
+  p: "A plane has 40 lines, no two parallel. There are 3 points where exactly 3 lines meet, 4 points where exactly 4 meet, 5 where exactly 5 meet, 6 where exactly 6 meet, and none where more than 6 meet. How many points have exactly 2 lines meeting?",
+  sk: ["comb"], tour: [
+  ["comb", "No two lines are parallel, so every pair of lines meets exactly once: C(40, 2) = 780 pairs."],
+  ["comb", "A point where k lines meet uses up C(k, 2) of those pairs. 3 · C(3,2) + 4 · C(4,2) + 5 · C(5,2) + 6 · C(6,2) = 9 + 24 + 50 + 90 = 173."],
+  ["", "Each remaining pair is its own 2-line point: 780 − 173 = <b>607</b>."],
+] });
+AL("2023-I-4", { title: "When 13!/m is a perfect square", topic: "Number theory", ans: 12,
+  p: "The sum of all positive integers m for which 13!/m is a perfect square can be written as 2^a · 3^b · 5^c · 7^d · 11^e · 13^f with positive integer exponents. Find a + b + c + d + e + f.",
+  sk: ["primes", "divsum"], tour: [
+  ["primes", "13! = 2¹⁰ · 3⁵ · 5² · 7 · 11 · 13 (count each prime with ⌊13/p⌋ + ⌊13/p²⌋ + …)."],
+  ["primes", "13!/m is a square when every exponent left over is even. So m = 2^(even) · 3^(odd) · 5^(even) · 7 · 11 · 13."],
+  ["divsum", "Sums multiply across primes: (1 + 4 + … + 4⁵)(3 + 27 + 243)(1 + 25) · 7 · 11 · 13 = 1365 · 273 · 26 · 1001."],
+  ["primes", "Factor: 1365 = 3·5·7·13, 273 = 3·7·13, 26 = 2·13, 1001 = 7·11·13. Total 2¹ · 3² · 5¹ · 7³ · 11¹ · 13⁴."],
+  ["", "1 + 2 + 1 + 3 + 1 + 4 = <b>12</b>."],
+] });
+AL("2023-I-5", { title: "A point on a square's circle", topic: "Geometry", ans: 106,
+  p: "P is a point on the circle through the four corners of square ABCD, with PA · PC = 56 and PB · PD = 90. Find the area of ABCD.",
+  sk: ["inscribed", "area", "pyth"], tour: [
+  ["inscribed", "AC is a diameter, so the angle at P in triangle APC is 90° (it sees a semicircle). Same for BD."],
+  ["area", "Right triangle APC: ½ · PA · PC = ½ · AC · (distance from P to AC). With radius r and P at angle t from the center, that distance is r|sin t|, so PA · PC = 2r²|sin t|. Likewise PB · PD = 2r²|cos t|."],
+  ["pyth", "Square and add: (2r²)² = 56² + 90² = 11236, so 2r² = 106."],
+  ["", "The square's diagonal is 2r, so its area is (2r)²/2 = 2r² = <b>106</b>."],
+] });
+AL("2023-I-6", { title: "Guessing card colors", topic: "Expected value", ans: 51,
+  p: "Three red and three black cards are revealed one at a time in random order. Before each card, Alice guesses its color. With the best strategy, her expected number of correct guesses is m/n in lowest terms. Find m + n.",
+  sk: ["ev", "comb"], tour: [
+  ["ev", "Best strategy: guess the color with more cards left; on a tie, guess either. A useful fact: this gets exactly 3 right from the non-tie guesses (each wrong majority guess is paid back later), plus a coin flip, ½ expected, at every tie."],
+  ["comb", "Ties happen when the remaining cards are 3–3 (always), 2–2, or 1–1. Think of the order as a path of 3 R's and 3 B's (20 orders). Paths through 2–2: 2 · C(4, 2) = 12. Through 1–1: C(4, 2) · 2 = 12."],
+  ["ev", "Expected ties = 1 + 12/20 + 12/20 = 11/5. Expected correct = 3 + ½ · 11/5 = 41/10."],
+  ["", "41 + 10 = <b>51</b>."],
+] });
+AL("2023-I-7", { title: "Extra-distinct remainders", topic: "Number theory", ans: 49,
+  p: "Call a positive integer n extra-distinct if its remainders when divided by 2, 3, 4, 5 and 6 are all different. How many extra-distinct integers are less than 1000?",
+  sk: ["crt", "casework"], tour: [
+  ["casework", "The remainders are linked: n mod 4 has the same parity as n mod 2, and n mod 6 matches n mod 2 (parity) and n mod 3."],
+  ["casework", "If n mod 2 = 0: n mod 4 = 2, n mod 6 must be even and new: 4, so n mod 3 = 1, and n mod 5 = 3. If n mod 2 = 1: n mod 4 = 3, n mod 6 = 5, n mod 3 = 2, and n mod 5 is 0 or 4."],
+  ["crt", "Glue with the Chinese Remainder Theorem mod 60: n ≡ 58, 35 or 59 (mod 60)."],
+  ["", "Below 1000: 16 + 17 + 16 = <b>49</b>."],
+] });
+AL("2023-I-8", { title: "A point on a rhombus's incircle", topic: "Geometry", ans: 125,
+  p: "Rhombus ABCD has ∠BAD < 90°. A point P on the rhombus's inscribed circle is 9, 5 and 16 away from lines DA, AB and BC. Find the perimeter of ABCD.",
+  sk: ["tangent", "trigid", "coords"], tour: [
+  ["tangent", "DA and BC are parallel and P is between them: the distance between them is 9 + 16 = 25. That's the rhombus's height, and the incircle's diameter. Radius 12.5."],
+  ["coords", "From the center O: P is 12.5 − 9 = 3.5 closer to DA than O is, and 12.5 − 5 = 7.5 closer to AB. Write OP at angle ψ from DA's normal: 12.5 cos ψ = 3.5 → cos ψ = 0.28, sin ψ = 0.96."],
+  ["trigid", "AB's normal is turned by 180° − A. 12.5 cos(ψ − (180° − A)) = 7.5 expands to 0.6 = −0.28 cos A + 0.96 sin A, which gives sin A = 0.8, cos A = 0.6."],
+  ["", "Side = height / sin A = 25/0.8 = 31.25. Perimeter 4 · 31.25 = <b>125</b>."],
+] });
+AL("2023-I-9", { title: "Cubics with one more matching value", topic: "Polynomials", ans: 738,
+  p: "Count cubic polynomials p(x) = x³ + ax² + bx + c with integers a, b, c from −20 to 20 such that exactly one integer m ≠ 2 has p(m) = p(2).",
+  sk: ["poly", "vieta"], tour: [
+  ["poly", "p(m) − p(2) = 0 always has the factor m − 2. What's left is a quadratic: m² + (a + 2)m + (4 + 2a + b) = 0. c doesn't matter: 41 choices."],
+  ["vieta", "If one root is an integer, so is the other (they add to −(a + 2)). So “exactly one integer m ≠ 2” means: a double root r ≠ 2, or roots 2 and r ≠ 2."],
+  ["vieta", "Roots 2 and r: a = −r − 4, b = 4r + 4. Both in range when −6 ≤ r ≤ 4, r ≠ 2: 10. Double root r: a = −2r − 2, b = r² + 4r, in range for −6 ≤ r ≤ 2, r ≠ 2: 8."],
+  ["", "(10 + 8) · 41 = <b>738</b>."],
+] });
+AL("2023-I-10", { title: "A floor sum near zero", topic: "Floors", ans: 944,
+  p: "There's exactly one positive integer a for which U = ⌊(1² − a)/5⌋ + ⌊(2² − 2a)/5⌋ + ⋯ + ⌊(2023² − 2023a)/5⌋, the sum of ⌊(n² − na)/5⌋ for n = 1 to 2023, is strictly between −1000 and 1000. For that a, find a + U.",
+  sk: ["floor", "series", "mod"], tour: [
+  ["series", "Without the floors, the sum is (Σn² − aΣn)/5. For it to be small, a ≈ Σn²/Σn = (2 · 2023 + 1)/3 = 1349, which makes it exactly 0."],
+  ["floor", "With a = 1349, U = 0 − (sum of the fractional parts we dropped). Each fractional part is (remainder of n(n − 1349) mod 5)/5."],
+  ["mod", "1349 ≡ 4, so n(n − 1349) ≡ n(n + 1) mod 5: remainders 0, 2, 1, 2, 0 for n ≡ 0..4. Each block of 5 loses (0 + 2 + 1 + 2 + 0)/5 = 1."],
+  ["", "2023 = 404 · 5 + 3, and the last three (n ≡ 1, 2, 3) lose 1 more: U = −405. a + U = 1349 − 405 = <b>944</b>."],
+] });
+AL("2023-I-11", { title: "Exactly one consecutive pair", topic: "Counting", ans: 235,
+  p: "How many subsets of {1, 2, 3, …, 10} contain exactly one pair of consecutive integers? (For example {1, 2, 5} and {1, 3, 6, 7, 10}.)",
+  sk: ["rec", "casework"], tour: [
+  ["casework", "Choose the consecutive pair {i, i + 1} (9 ways). Then i − 1 and i + 2 must be left out, and the rest splits into a left run 1..i − 2 and a right run i + 3..10, each with no two consecutive chosen."],
+  ["rec", "Subsets of a run of length L with no two consecutive: Fibonacci, 1, 2, 3, 5, 8, 13, 21, 34 for L = 0..7 (each step: take the last number or not)."],
+  ["casework", "Left/right lengths for i = 1..9: (0,7), (0,6), (1,5), (2,4), (3,3), (4,2), (5,1), (6,0), (7,0). Products: 34, 21, 26, 24, 25, 24, 26, 21, 34."],
+  ["", "Total <b>235</b>."],
+] });
+AL("2023-I-12", { title: "Three equal angles in an equilateral triangle", topic: "Geometry", ans: 75,
+  p: "Equilateral triangle ABC has side 55. D, E, F lie on BC, CA, AB with BD = 7, CE = 30, AF = 40. A point P inside the triangle has ∠AEP = ∠BFP = ∠CDP. Find tan²(∠AEP).",
+  sk: ["special", "trigid"], tour: [
+  ["special", "Drop perpendiculars from P to the three sides, with feet X on CA, Y on AB, Z on BC. Two facts about any point inside an equilateral triangle: PX + PY + PZ = the height = 55√3/2, and AY + BZ + CX = half the perimeter = 82.5."],
+  ["trigid", "With θ the common angle, each given point sits PX cot θ (or PY cot θ, PZ cot θ) away from the foot, all in the same turning direction. So (AY + BZ + CX) − (AF + BD + CE) = cot θ · (PX + PY + PZ)."],
+  ["", "82.5 − 77 = cot θ · 55√3/2 → cot θ = 1/(5√3) → tan θ = 5√3 → tan² θ = <b>75</b>."],
+] });
+AL("2023-I-13", { title: "Two rhombus-faced boxes", topic: "3D geometry", ans: 125,
+  p: "Two non-congruent parallelepipeds (slanted boxes with six parallelogram faces) have every face a rhombus with diagonals √21 and √31. The larger volume divided by the smaller is m/n in lowest terms. Find m + n.",
+  sk: ["solid3d", "trig", "volume"], tour: [
+  ["pyth", "A rhombus's diagonals cross at right angles and bisect each other: side² = (21 + 31)/4 = 13. All 12 edges have length √13."],
+  ["trig", "Law of Cosines in a face: 21 = 13 + 13 − 26 cos θ → cos θ = ±5/26. Every pair of edges meets at an angle with cosine 5/26 or −5/26."],
+  ["volume", "Volume of a slanted box with edge s and edge-angle cosines c₁, c₂, c₃: s³√(1 − c₁² − c₂² − c₃² + 2c₁c₂c₃). The two shapes are c = (5/26, 5/26, 5/26) and (5/26, 5/26, −5/26)."],
+  ["", "Inside the root: 15876/17576 vs 15376/17576, square roots 126 and 124. Ratio 63/62 → <b>125</b>."],
+] });
+AL("2023-I-14", { title: "A clock tour of every position", topic: "Counting", ans: 608,
+  p: "An analog clock has two independent hands, both starting at 12. Each move advances one hand to the next number (clockwise) while the other stays. Count sequences of 144 moves in which every one of the 144 hand positions appears exactly once and both hands end back at 12. Find the count mod 1000.",
+  sk: ["gcd", "comb", "patterns"], tour: [
+  ["patterns", "Try smaller clocks with n numbers: n = 3, 4, 5, 6 give 6, 8, 30, 12 tours. A careful argument shows the choice at each position depends only on the gap between the two hands."],
+  ["gcd", "If k of the n gaps say “move the first hand”, the tour closes after visiting all n² positions exactly when gcd(k, n) = 1."],
+  ["comb", "For n = 12: k = 1, 5, 7, 11. N = C(12, 1) + C(12, 5) + C(12, 7) + C(12, 11) = 12 + 792 + 792 + 12 = 1608."],
+  ["", "1608 mod 1000 = <b>608</b>."],
+] });
+AL("2023-I-15", { title: "A prime and a cube's parts", topic: "Complex numbers", ans: 349,
+  p: "Find the largest prime p < 1000 for which some complex number z with integer real and imaginary parts has |z| = √p, and the numbers p, Re(z³) and Im(z³) are the side lengths of a triangle.",
+  sk: ["complex", "primes", "casework"], tour: [
+  ["complex", "z = a + bi with a² + b² = p. Then z³ = (a³ − 3ab²) + (3a²b − b³)i. Both parts must be positive and pass the triangle test with p."],
+  ["primes", "p must be a sum of two squares, so p = 2 or p ≡ 1 mod 4, and then a, b are unique up to order and sign."],
+  ["casework", "Work down from the top (997, 977, 953, …). For each, find a, b and test |x − y| &lt; p &lt; x + y. They all fail until p = 349 = 18² + 5²: x = 4482, y = 4735, and 4735 − 4482 = 253 &lt; 349."],
+  ["", "<b>349</b>."],
+] });
+
+/* ----- 2023 AIME II ----- */
+AL("2023-II-1", { title: "Apples in an arithmetic sequence", topic: "Sequences", ans: 220,
+  p: "The numbers of apples on six trees form an arithmetic sequence. The largest number is twice the smallest, and the total is 990. Find the largest number.",
+  sk: ["seqs"], tour: [
+  ["seqs", "An arithmetic sequence's sum is (number of terms) × (first + last)/2. With smallest a and largest 2a: 6 · 3a/2 = 9a = 990."],
+  ["", "a = 110, largest 2a = <b>220</b>."],
+] });
+AL("2023-II-2", { title: "Palindromes in base 10 and base 8", topic: "Bases", ans: 585,
+  p: "Find the largest integer below 1000 that reads the same forward and backward both in base 10 and in base 8 (like 292 = 444 in base 8).",
+  sk: ["bases", "casework"], tour: [
+  ["bases", "8³ = 512, so numbers from 512 to 999 have 4 digits in base 8. A 4-digit base-8 palindrome is abba₈ = 513a + 72b."],
+  ["casework", "a = 1 (a = 2 is over 1000): 513, 585, 657, 729, 801, 873, 945 for b = 0..6. Only 585 is a base-10 palindrome."],
+  ["", "585 = 1111₈. Answer <b>585</b>."],
+] });
+AL("2023-II-3", { title: "A special point in a right isosceles triangle", topic: "Geometry", ans: 250,
+  p: "Triangle ABC is isosceles with a right angle at A. A point P inside it has ∠PAB = ∠PBC = ∠PCA and AP = 10. Find the area of ABC.",
+  sk: ["angles", "similar", "pyth"], tour: [
+  ["angles", "Call the equal angles θ. Then ∠PBA = 45° − θ and ∠PCB = 45° − θ, so triangles APB and BPC each have a 135° angle at P, and triangle APC has a 90° angle at P."],
+  ["similar", "APB and BPC have angles θ, 45° − θ, 135°: similar, with ratio AB : BC = 1 : √2. So BP = √2 · 10 and CP = √2 · BP = 20."],
+  ["pyth", "Right angle at P in APC: AC² = 10² + 20² = 500."],
+  ["", "Area = ½ · AC² = <b>250</b>."],
+] });
+AL("2023-II-4", { title: "Three symmetric equations", topic: "Algebra", ans: 273,
+  p: "Real numbers x, y, z satisfy xy + 4z = 60, yz + 4x = 60 and zx + 4y = 60. Let S be the set of possible values of x. Find the sum of the squares of the elements of S.",
+  sk: ["systems", "factor", "poly"], tour: [
+  ["systems", "Subtract the first two equations: xy − yz + 4z − 4x = 0."],
+  ["factor", "Factor: (x − z)(y − 4) = 0. So y = 4 or x = z."],
+  ["systems", "y = 4: x + z = 15 and xz = 44, so x = 4 or 11. x = z: x(y + 4) = 60 and x² + 4y = 60 give x³ − 76x + 240 = 0."],
+  ["poly", "x = 4 is a root: (x − 4)(x − 6)(x + 10) = 0. S = {4, 11, 6, −10}."],
+  ["", "16 + 121 + 36 + 100 = <b>273</b>."],
+] });
+AL("2023-II-5", { title: "r and 55r with equal digit totals", topic: "Number theory", ans: 719,
+  p: "S is the set of positive rational numbers r such that, writing r and 55r as fractions in lowest terms, the numerator plus denominator is the same for both. The sum of all elements of S is p/q in lowest terms. Find p + q.",
+  sk: ["gcd", "casework"], tour: [
+  ["gcd", "r = a/b in lowest terms. 55a/b reduces by g = gcd(55, b), which is 1, 5, 11 or 55. The condition: a + b = (55a + b)/g."],
+  ["casework", "g = 1 or 55 force a = 0 or b = 0. g = 5: 2b = 25a → r = 2/25. g = 11: 5b = 22a → r = 5/22. Both check out."],
+  ["", "2/25 + 5/22 = 169/550. Answer <b>719</b>."],
+] });
+AL("2023-II-6", { title: "Midpoint in an L shape", topic: "Geometric probability", ans: 35,
+  p: "An L-shaped region is made of three unit squares (a corner square with one square attached on each of two sides). Points A and B are picked independently and uniformly in the region. The probability that the midpoint of AB is also in the region is m/n in lowest terms. Find m + n.",
+  sk: ["geoprob", "casework"], tour: [
+  ["casework", "Each point lands in one of the 3 squares (⅓ each): 9 equally likely square pairs."],
+  ["geoprob", "Same square (3 pairs) or corner square with an arm (4 ordered pairs): the two squares form a rectangle, which is convex, so the midpoint is always inside. That's 7/9."],
+  ["geoprob", "One point in each arm (2 pairs): the midpoint lands in a 1 × 1 square straddling the missing corner. Its x passes the corner line with chance ½, its y too, independently: it's outside with chance ¼, inside ¾."],
+  ["", "7/9 + (2/9)(¾) = 17/18. Answer <b>35</b>."],
+] });
+AL("2023-II-7", { title: "No one-color rectangles in a 12-gon", topic: "Counting", ans: 928,
+  p: "Each vertex of a regular 12-gon is colored red or blue. How many of the 2¹² colorings have no four same-colored vertices forming a rectangle?",
+  sk: ["inscribed", "casework"], tour: [
+  ["inscribed", "A rectangle inscribed in a circle has diagonals that are diameters. So rectangles = pairs of the 6 diameters (opposite vertex pairs)."],
+  ["casework", "Each diameter is red-red, blue-blue, or mixed (2 ways). No one-color rectangle means at most one red-red diameter and at most one blue-blue."],
+  ["casework", "Neither: 2⁶ = 64. One red-red only: 6 · 2⁵ = 192. One blue-blue only: 192. One of each: 6 · 5 · 2⁴ = 480."],
+  ["", "64 + 192 + 192 + 480 = <b>928</b>."],
+] });
+AL("2023-II-8", { title: "A product over 7th roots of unity", topic: "Roots of unity", ans: 24,
+  p: "Let ω = cos(2π/7) + i sin(2π/7). Find the product of (ω^(3k) + ω^k + 1) for k = 0 to 6.",
+  sk: ["unity", "poly", "vieta"], tour: [
+  ["unity", "ωᵏ runs over all 7th roots of unity z, so this is ∏ (z³ + z + 1) over all z with z⁷ = 1."],
+  ["poly", "Factor z³ + z + 1 = (z − r₁)(z − r₂)(z − r₃). For each rᵢ, ∏ over z of (z − rᵢ) = 1 − rᵢ⁷ (since ∏(x − z) = x⁷ − 1)."],
+  ["poly", "Reduce rᵢ⁷ with r³ = −r − 1: r⁷ = 2r² − 1, so 1 − r⁷ = 2(1 − r)(1 + r)."],
+  ["vieta", "Product = 8 · ∏(1 − rᵢ) · ∏(1 + rᵢ) = 8 · p(1) · (−p(−1)) = 8 · 3 · 1 with p(x) = x³ + x + 1."],
+  ["", "<b>24</b>."],
+] });
+AL("2023-II-9", { title: "A trapezoid between two circles", topic: "Geometry", ans: 33,
+  p: "Circles ω₁ and ω₂ meet at P and Q. Their common tangent nearer P touches ω₁ at A and ω₂ at B. The line through P parallel to AB meets ω₁ again at X and ω₂ again at Y. If PX = 10, PY = 14 and PQ = 5, the area of trapezoid XABY is m√n with n square-free. Find m + n.",
+  sk: ["tangent", "power", "area"], tour: [
+  ["tangent", "AB is tangent at A and XP ∥ AB, so A is the midpoint of arc XP: A sits right above the midpoint of XP. Same for B over PY. So AB = 5 + 7 = 12 and XY = 24."],
+  ["power", "Line PQ meets AB at its midpoint M (MA² = MP · MQ = MB²), so MA = 6 and MP · (MP + 5) = 36 → MP = 4."],
+  ["pyth", "M is 1 unit sideways from P (A is 5 left of P, B is 7 right, M halfway). Height² = 4² − 1² = 15."],
+  ["area", "Area = ½(12 + 24)√15 = 18√15. Answer <b>33</b>."],
+] });
+AL("2023-II-10", { title: "Numbers in a 2 by 6 grid", topic: "Counting", ans: 144,
+  p: "Place 1 through 12 in the cells of a 2 × 6 grid so that no two cells sharing a side hold numbers whose difference is a multiple of 3. If N is the number of ways, find how many positive divisors N has.",
+  sk: ["mod", "rec", "divcount"], tour: [
+  ["mod", "Only remainders mod 3 matter: neighbors need different remainders. Each remainder is held by exactly 4 of the numbers 1–12."],
+  ["rec", "Color the grid with remainders column by column. Each column is two different remainders; each next column has 3 options. Of those patterns, 180 use each remainder exactly 4 times (a quick table or computer count)."],
+  ["comb", "Then place the actual numbers: 4! ways for each remainder class. N = 180 · 24³ = 2¹¹ · 3⁵ · 5."],
+  ["divcount", "(11 + 1)(5 + 1)(1 + 1) = <b>144</b>."],
+] });
+AL("2023-II-11", { title: "Sixteen subsets that all overlap", topic: "Counting", ans: 81,
+  p: "How many collections of 16 different subsets of {1, 2, 3, 4, 5} have the property that every two subsets in the collection share at least one element?",
+  sk: ["bij", "casework"], tour: [
+  ["bij", "Pair each subset with its complement: 16 pairs. Two complements never overlap, so the collection takes at most one from each pair. With 16 sets it takes exactly one from each."],
+  ["casework", "From the (1-set, 4-set) pairs and (2-set, 3-set) pairs, decide which small sets are in. If a single {a} is in, everything must contain a: 5 collections."],
+  ["casework", "Otherwise sort by the 2-sets chosen (they must pairwise overlap): none 1, one 10, two sharing an element 30, three (a triangle or a fan) 30, four through one point 5."],
+  ["", "5 + 1 + 10 + 30 + 30 + 5 = <b>81</b>."],
+] });
+AL("2023-II-12", { title: "A reflected point on the median", topic: "Geometry", ans: 247,
+  p: "Triangle ABC has AB = 13, BC = 14, CA = 15, and M is the midpoint of BC. P is the point on the circumcircle with M on segment AP. There's a unique point Q on segment AM with ∠PBQ = ∠PCQ. Then AQ = m/√n with m, n relatively prime. Find m + n.",
+  sk: ["power", "bisector"], tour: [
+  ["bisector", "Median length: AM² = (2 · 13² + 2 · 15² − 14²)/4 = 148, so AM = √148."],
+  ["power", "Power of M: MA · MP = MB · MC = 49, so MP = 49/√148."],
+  ["", "Guess: Q is P reflected through M. Then BPCQ is a parallelogram (diagonals bisect each other), and opposite angles of a parallelogram are equal: ∠PBQ = ∠PCQ. ✓"],
+  ["", "AQ = AM − MQ = (148 − 49)/√148 = 99/√148. Answer <b>247</b>."],
+] });
+AL("2023-II-13", { title: "Units digit of secⁿ A + tanⁿ A", topic: "Trig and sequences", ans: 167,
+  p: "A is an acute angle with tan A = 2 cos A. For how many positive integers n ≤ 1000 is secⁿ A + tanⁿ A a positive integer ending in the digit 9?",
+  sk: ["trigid", "vieta", "recseq", "mod"], tour: [
+  ["trigid", "Let a = sec A, b = tan A. tan A = 2cos A means ab = 2, and sec² − tan² = 1 means a² − b² = 1."],
+  ["vieta", "p = a², q = b²: pq = 4 and p − q = 1, so p + q = √17. Then p² + q² = 17 − 8 = 9 and p²q² = 16. Only n divisible by 4 gives an integer."],
+  ["recseq", "sₖ = p^(2k) + q^(2k) satisfies sₖ = 9sₖ₋₁ − 16sₖ₋₂ with s₀ = 2, s₁ = 9: 9, 49, 297, 1889, 12249, 80017, …"],
+  ["mod", "Last digits repeat 9, 9, 7. So n = 4k works unless k is a multiple of 3. k ≤ 250: 250 − 83 = <b>167</b>."],
+] });
+AL("2023-II-14", { title: "Water in a tilted cube", topic: "3D geometry", ans: 751,
+  p: "A cube rests with corner A on a horizontal floor, tilted so that the rectangle through edge AB, the parallel edge CD and face diagonals AC and BD stands vertically. B is 2 m above the floor, C is 8 m and D is 10 m. Water fills the cube to 7 m above the floor. The water's volume is m/n cubic meters in lowest terms. Find m + n.",
+  sk: ["solid3d", "volume", "pie"], tour: [
+  ["solid3d", "The three edges from A rise 2, 4 and 4 (AC = two edges rising to 8, and the vertical rectangle makes them equal). Rises are side × direction cosine, so s² = 2² + 4² + 4² = 36: side 6."],
+  ["solid3d", "With coordinates x, y, z from 0 to 6 along the edges, height = x/3 + 2y/3 + 2z/3. Water: x + 2y + 2z ≤ 21."],
+  ["pie", "Volume of a corner region {x + 2y + 2z ≤ c} is c³/24. Cut it to the cube with inclusion–exclusion: (21³ − 15³ − 9³ − 9³ + 3³ + 3³)/24 = 747/4."],
+  ["", "747 + 4 = <b>751</b>."],
+] });
+AL("2023-II-15", { title: "Multiples of 23 that are 1 mod 2ⁿ", topic: "Number theory", ans: 363,
+  p: "For each positive integer n, aₙ is the smallest positive multiple of 23 that leaves remainder 1 when divided by 2ⁿ. For how many n ≤ 1000 is aₙ = aₙ₊₁?",
+  sk: ["crt", "euler", "bases"], tour: [
+  ["crt", "aₙ = 23kₙ where kₙ is the inverse of 23 mod 2ⁿ (the smallest positive one). aₙ = aₙ₊₁ exactly when kₙ also works mod 2ⁿ⁺¹."],
+  ["bases", "kₙ is the last n binary digits of one infinite “2-adic” inverse of 23. aₙ = aₙ₊₁ ⟺ binary digit n of that inverse is 0."],
+  ["euler", "2 has order 11 mod 23 (23 · 89 = 2¹¹ − 1), so those digits repeat every 11: digits 1..11 are 1,1,0,0,1,0,1,1,1,1,0, four zeros per block."],
+  ["", "n = 1..990: 90 blocks, 360 zeros. n = 991..1000 is digits 1..10 of a block: 3 more. <b>363</b>."],
+] });
+/* AIME links: 2022 AIME I and II. Problems restated in our own words (same math); official wording on AoPS.
+   Every answer was checked by computer. */
+
+/* ----- 2022 AIME I ----- */
+AL("2022-I-1", { title: "Two parabolas through the same points", topic: "Polynomials", ans: 116,
+  p: "Quadratics P(x) and Q(x) have leading coefficients 2 and −2. Both graphs pass through (16, 54) and (20, 53). Find P(0) + Q(0).",
+  sk: ["poly", "lines"], tour: [
+  ["poly", "Add them: P + Q has leading coefficients 2 + (−2) = 0, so it's a line (or constant)."],
+  ["lines", "P + Q passes through (16, 108) and (20, 106): slope −2/4 = −½. Going back 16 from x = 16 to x = 0 raises it by 8."],
+  ["", "P(0) + Q(0) = 108 + 8 = <b>116</b>."],
+] });
+AL("2022-I-2", { title: "A number that rotates in base 9", topic: "Bases", ans: 227,
+  p: "Find the three-digit number abc (base 10) whose base-9 form is bca, with the same digits a, b, c.",
+  sk: ["bases", "digits", "dioph"], tour: [
+  ["bases", "100a + 10b + c = 81b + 9c + a, so 99a = 71b + 8c. Base-9 digits are at most 8."],
+  ["dioph", "a = 1: 99 = 71b + 8c has no digit solution. a = 2: 198 = 71b + 8c. b = 2 leaves 56 = 8c, c = 7."],
+  ["", "<b>227</b> (and 227 = 272 in base 9)."],
+] });
+AL("2022-I-3", { title: "Angle bisectors in a trapezoid", topic: "Geometry", ans: 242,
+  p: "Isosceles trapezoid ABCD has parallel sides AB = 500 and CD = 650, and legs AD = BC = 333. The angle bisectors at A and D meet at P; those at B and C meet at Q. Find PQ.",
+  sk: ["angles", "inscribed"], tour: [
+  ["angles", "Angles A and D add to 180° (parallel sides), so their halves add to 90°: angle APD = 90°. P is also equally far from AB and CD, so it sits on the midline."],
+  ["inscribed", "In right triangle APD, the midpoint of the hypotenuse AD is equally far from all three corners: P is AD/2 = 166.5 from the midpoint of AD, along the midline. Same for Q."],
+  ["", "Midline = (500 + 650)/2 = 575. PQ = 575 − 2 · 166.5 = <b>242</b>."],
+] });
+AL("2022-I-4", { title: "Rotations that match up", topic: "Complex numbers", ans: 834,
+  p: "Let w = (√3 + i)/2 and z = (−1 + i√3)/2. How many ordered pairs (r, s) of positive integers at most 100 satisfy i · wʳ = zˢ?",
+  sk: ["polar", "mod"], tour: [
+  ["polar", "In polar form w is length 1 at 30°, z is length 1 at 120°, i is at 90°. So the equation says 90° + 30r and 120s point the same way."],
+  ["mod", "90 + 30r ≡ 120s (mod 360) → 3 + r ≡ 4s (mod 12). So r ≡ 4s − 3: that's 1, 5 or 9 mod 12 as s ≡ 1, 2, 0 mod 3."],
+  ["", "r ≡ 1: 9 values up to 100; r ≡ 5 or 9: 8 each. s ≡ 1 mod 3: 34 values, s ≡ 2 or 0: 33 each. 34 · 9 + 33 · 8 + 33 · 8 = <b>834</b>."],
+] });
+AL("2022-I-5", { title: "Swimmers in a current", topic: "Rates", ans: 550,
+  p: "A straight river 264 m wide flows east at 14 m/min. Melanie and Sherry sit on the south bank, Melanie D meters downstream of Sherry. Relative to the water, Melanie swims 80 m/min and Sherry 60 m/min. They start together and swim in straight lines to the point on the north bank equally far from both starting spots, arriving at the same moment. Find D.",
+  sk: ["drt", "pyth", "systems"], tour: [
+  ["drt", "The target is straight across from the midpoint, D/2 from each. In time t the water carries each swimmer 14t east, so relative to the water Melanie covers (−D/2 − 14t, 264) and Sherry (D/2 − 14t, 264)."],
+  ["pyth", "Lengths: (D/2 + 14t)² + 264² = (80t)² and (D/2 − 14t)² + 264² = (60t)²."],
+  ["systems", "Subtract: 28Dt = 2800t², so D = 100t. Put it in Sherry's: (36t)² + 264² = (60t)² → 2304t² = 69696 → t = 5.5."],
+  ["", "D = 100 · 5.5 = <b>550</b>."],
+] });
+AL("2022-I-6", { title: "No four terms in a row of steps", topic: "Counting", ans: 228,
+  p: "How many ordered pairs of integers (a, b) make 3, 4, 5, a, b, 30, 40, 50 strictly increasing with no four of its terms (not necessarily next to each other) forming an arithmetic progression?",
+  sk: ["complement", "seqs", "casework"], tour: [
+  ["complement", "All pairs 5 &lt; a &lt; b &lt; 30: C(24, 2) = 276. Subtract the bad ones."],
+  ["seqs", "List the 4-term progressions that can appear: 3,4,5,6 (a = 6); 20,30,40,50 (a or b = 20); 3,5,7,9; 3,12,21,30; 4,16,28,40."],
+  ["casework", "a = 6: 23 pairs. b = 20 (a ≠ 6): 13. a = 20: 9. Plus (7, 9), (12, 21), (16, 28): 3. Total 48."],
+  ["", "276 − 48 = <b>228</b>."],
+] });
+AL("2022-I-7", { title: "Smallest positive fraction of products", topic: "Optimization", ans: 289,
+  p: "a, b, c, d, e, f, g, h, i are 1 through 9 in some order. The smallest possible positive value of (abc − def)/(ghi) is m/n in lowest terms. Find m + n.",
+  sk: ["casework", "amgm"], tour: [
+  ["amgm", "Make the top small (ideally 1) and the bottom big. Two products differ by 1 only if they're close to the square root of their product."],
+  ["casework", "Bottom 7 · 8 · 9 = 504 leaves {1, …, 6}, product 720: closest split 24 and 30, difference 6 → 1/84. Bottom 4 · 8 · 9 = 288 leaves {1, 2, 3, 5, 6, 7}: 1 · 5 · 7 = 35 and 2 · 3 · 6 = 36 → 1/288."],
+  ["casework", "Check the bottoms between 288 and 504 (360, 378, 432, …): none leave two products differing by 1."],
+  ["", "1/288 → <b>289</b>."],
+] });
+AL("2022-I-8", { title: "Three circles in an equilateral triangle", topic: "Geometry", ans: 378,
+  p: "Equilateral triangle ABC sits in circle ω of radius 18. Circle ω_A touches sides AB and AC and touches ω from inside; ω_B and ω_C are defined the same way. The three circles meet in six points. The three closest to the corners form a large equilateral triangle, the other three a small one. The small one's side is √a − √b. Find a + b.",
+  sk: ["tangent", "special", "coords"], tour: [
+  ["tangent", "ω_A's center is on line AO. Touching AB and AC (30° from AO) means radius r = (distance from A)/2. Touching ω inside means the center is 18 − r from O. So d − 18 = 18 − d/2: d = 24, r = 12, and the center is 6 from O on the far side from A."],
+  ["coords", "Centers of ω_A and ω_B: 6 from O, 120° apart, so 6√3 apart; their midpoint is 3 from O, pointing toward C."],
+  ["pyth", "Intersection points are on the line through O toward C, √(12² − 27) = √117 from that midpoint: at 3 + √117 and 3 − √117. The inner one is √117 − 3 from O."],
+  ["special", "An equilateral triangle with corners √117 − 3 from its center has side √3(√117 − 3) = √351 − √27."],
+  ["", "351 + 27 = <b>378</b>."],
+] });
+AL("2022-I-9", { title: "Even gaps between matching blocks", topic: "Probability", ans: 247,
+  p: "Ellina has 12 blocks: two each of six colors. An arrangement in a row is even if between the two blocks of each color there is an even number of blocks. She arranges them randomly. The probability of an even arrangement is m/n in lowest terms. Find m + n.",
+  sk: ["parity", "perm", "prob"], tour: [
+  ["parity", "An even number between them means their positions differ by an odd number: one block of each color is in an odd spot, the other in an even spot."],
+  ["perm", "So the 6 odd spots get one of each color (6! ways) and the 6 even spots too (6!). Even arrangements: 6! · 6! = 518400. All arrangements: 12!/2⁶ = 7484400."],
+  ["prob", "518400/7484400 = 16/231."],
+  ["", "16 + 231 = <b>247</b>."],
+] });
+AL("2022-I-10", { title: "A plane slicing three balls", topic: "3D geometry", ans: 756,
+  p: "Three balls with radii 11, 13 and 19 touch each other from outside. A plane cuts them in three equal circles centered at A, B and C, with all three ball centers on the same side of the plane. AB² = 560. Find AC².",
+  sk: ["solid3d", "pyth", "identity"], tour: [
+  ["solid3d", "Let h₁, h₂, h₃ be the heights of the centers above the plane. Equal circles: 11² − h₁² = 13² − h₂² = 19² − h₃² = ρ². Center distances: 24, 30, 32."],
+  ["pyth", "A and B are the feet below the centers: AB² = 24² − (h₂ − h₁)² = 560, so (h₂ − h₁)² = 16."],
+  ["identity", "h₂² − h₁² = 169 − 121 = 48 = (h₂ − h₁)(h₂ + h₁) → h₂ + h₁ = 12 → h₁ = 4, h₂ = 8. Then ρ² = 105 and h₃ = 16."],
+  ["", "AC² = 30² − (16 − 4)² = 900 − 144 = <b>756</b>."],
+] });
+AL("2022-I-11", { title: "A circle inside a parallelogram", topic: "Geometry", ans: 150,
+  p: "Parallelogram ABCD has ∠BAD < 90°. A circle touching sides DA, AB and BC crosses diagonal AC at P and Q (AP < AQ), with AP = 3, PQ = 9, QC = 16. The area of ABCD is m√n with n square-free. Find m + n.",
+  sk: ["power", "tangent", "coords"], tour: [
+  ["power", "Power of A: tangent² = AP · AQ = 3 · 12 = 36, so the tangent lengths from A are 6. Power of C: tangent² = 16 · 25 = 400, so C is 20 from the touching point on line BC."],
+  ["coords", "Put AD on the x-axis. The circle touches DA and BC (parallel) at opposite ends of a diameter: touching points (6, 0) and (6, 2r). So C = (26, 2r)."],
+  ["pyth", "AC = 28: 26² + 4r² = 784 → 2r = 6√3. With BT = x the tangent from B: AB = 6 + x and B = (6 − x, 6√3). (6 − x)² + 108 = (6 + x)² → x = 4.5."],
+  ["area", "AD = BC = 26 − 1.5 = 24.5. Area = 24.5 · 6√3 = 147√3. Answer <b>150</b>."],
+] });
+AL("2022-I-12", { title: "Summing overlaps of equal-size subsets", topic: "Counting", ans: 245,
+  p: "For subsets A and B of {1, …, n}, let S_n be the sum of |A ∩ B| over all ordered pairs (A, B) with |A| = |B|. (S₂ = 4.) Write S₂₀₂₂/S₂₀₂₁ = p/q in lowest terms. Find (p + q) mod 1000.",
+  sk: ["bij", "binom", "primes"], tour: [
+  ["bij", "Count from the element's side: S_n = Σ over elements x of the number of equal-size pairs both containing x. By symmetry that's n times the count for x = 1."],
+  ["binom", "Pairs containing 1 with both of size k: C(n − 1, k − 1)². Summed over k, Vandermonde gives C(2n − 2, n − 1). So S_n = n · C(2n − 2, n − 1)."],
+  ["binom", "Ratio: (2022/2021) · C(4042, 2021)/C(4040, 2020) = (2022/2021) · (4042 · 4041)/2021² = 4044 · 4041/2021²."],
+  ["primes", "2021 = 43 · 47 shares no factor with 4044 = 2² · 3 · 337 or 4041 = 3² · 449. p + q = 16341804 + 4084441 = 20426245."],
+  ["", "<b>245</b>."],
+] });
+AL("2022-I-13", { title: "Numerators of repeating decimals", topic: "Number theory", ans: 392,
+  p: "S is the set of numbers 0.abcdabcd… (repeating block of four digits, not all zero). Writing each in lowest terms, let N be the number of different numerators. (0.3636… = 4/11 and 0.12301230… = 410/3333, so 4 and 410 count.) Find N mod 1000.",
+  sk: ["gcd", "pie", "primes"], tour: [
+  ["gcd", "0.abcd… = k/9999 with k from 1 to 9999. 9999 = 3² · 11 · 101. In lowest terms the denominator d is a divisor of 9999 and the numerator m is any number below d with gcd(m, d) = 1."],
+  ["primes", "So m is a numerator exactly when some divisor d > m of 9999 shares no prime with m. If m shares no prime with 9999, d = 9999 works: φ(9999) = 6 · 10 · 100 = 6000 numerators."],
+  ["pie", "m divisible by 3 (not 11 or 101) needs d = 1111: multiples of 3 below 1111 not divisible by 11 or 101: 370 − 33 − 3 = 334. m divisible by 11 (not 3) needs d = 909: 82 − 27 = 55. m divisible by 33 needs d = 101: 33, 66, 99."],
+  ["", "N = 6000 + 334 + 55 + 3 = 6392 → <b>392</b>."],
+] });
+AL("2022-I-14", { title: "Splitting lines through midpoints", topic: "Geometry", ans: 459,
+  p: "A splitting line of a triangle through a point P on a side is the line through P that cuts the triangle into two pieces with equal perimeters. Triangle ABC has BC = 219 and integer AB and AC. M and N are the midpoints of AB and AC, and the splitting lines through M and N meet at 30°. Find the perimeter of ABC.",
+  sk: ["bisector", "trig", "dioph"], tour: [
+  ["bisector", "The splitting line through the midpoint of AB turns out to be parallel to the angle bisector at C (it cuts off a segment of length (a + b)/2 measured from M, making an isosceles triangle). Same for N and the bisector at B."],
+  ["angles", "So the two splitting lines meet at the same angle as the bisectors of B and C, which meet at 90° + A/2. For that to be 30° or 150°, A = 120°."],
+  ["trig", "Law of Cosines with a 120° angle: 219² = b² + c² + bc."],
+  ["dioph", "Search integer pairs: b = 51, c = 189 (or swapped) is the only one."],
+  ["", "Perimeter 51 + 189 + 219 = <b>459</b>."],
+] });
+AL("2022-I-15", { title: "Square roots that turn into sines", topic: "Trig substitution", ans: 33,
+  p: "Positive reals x, y, z satisfy √(2x − xy) + √(2y − xy) = 1, √(2y − yz) + √(2z − yz) = √2 and √(2z − zx) + √(2x − zx) = √3. Then [(1 − x)(1 − y)(1 − z)]² = m/n in lowest terms. Find m + n.",
+  sk: ["trigid", "unitcirc"], tour: [
+  ["trigid", "Signal: 2 − y appears inside roots. Try x = 2cos²a, y = 2cos²b, z = 2cos²c. Then √(2x − xy) = √x · √(2 − y) = 2 cos a sin b."],
+  ["trigid", "First equation: 2(cos a sin b + sin a cos b) = 2 sin(a + b) = 1. Likewise sin(b + c) = √2/2, sin(c + a) = √3/2."],
+  ["unitcirc", "So a + b = 30°, b + c = 45°, c + a = 60°: a = 22.5°, b = 7.5°, c = 37.5°."],
+  ["trigid", "1 − x = −cos 2a, so the product is −cos 45° cos 15° cos 75° = −(√2/2) · ¼ = −√2/8 (using cos 15° cos 75° = ¼)."],
+  ["", "Square: 2/64 = 1/32. Answer <b>33</b>."],
+] });
+
+/* ----- 2022 AIME II ----- */
+AL("2022-II-1", { title: "Adults at a concert", topic: "Word problems", ans: 154,
+  p: "Adults were 5/12 of a concert crowd. After a bus brought 50 more people, adults were 11/25 of the crowd. Find the smallest possible number of adults after the bus arrived.",
+  sk: ["wordeq", "mod"], tour: [
+  ["wordeq", "Crowd n before: 12 | n and 25 | n + 50. Adults before 5n/12, after 11(n + 50)/25."],
+  ["mod", "n = 12k and 12k + 50 ≡ 12k ≡ 0 (mod 25), so 25 | k: n = 300j."],
+  ["wordeq", "Adults after = 132j + 22, before = 125j. The bus adds 7j + 22 adults, between 0 and 50: j ≤ 4. Smallest j = 1."],
+  ["", "<b>154</b>."],
+] });
+AL("2022-II-2", { title: "Who wins the tennis tournament", topic: "Probability", ans: 125,
+  p: "Azar, Carl, Jon and Sergey are randomly paired for two semifinals; the winners play the final. Azar beats Carl with probability 2/3. Azar or Carl beats Jon or Sergey with probability 3/4. Matches are independent. The probability that Carl wins is p/q in lowest terms. Find p + q.",
+  sk: ["condprob", "casework"], tour: [
+  ["casework", "Three equally likely pairings: Carl meets Azar (⅓) or meets Jon or Sergey (⅔)."],
+  ["condprob", "Carl vs Azar: Carl wins ⅓, then beats J or S ¾: ¼."],
+  ["condprob", "Carl vs Jon (say): Carl wins ¾. Other semi: Azar wins ¾ (then Carl wins ⅓) or Sergey wins ¼ (then ¾). ¾ · (¼ + 3/16) = 21/64."],
+  ["", "⅓ · ¼ + ⅔ · 21/64 = 29/96. Answer <b>125</b>."],
+] });
+AL("2022-II-3", { title: "Sphere around a pyramid", topic: "3D geometry", ans: 21,
+  p: "A right square pyramid has volume 54 and base side 6. Its five corners lie on a sphere of radius m/n in lowest terms. Find m + n.",
+  sk: ["volume", "pyth", "solid3d"], tour: [
+  ["volume", "Volume = ⅓ · 36 · h = 54, so the height is 4.5."],
+  ["solid3d", "The sphere's center is on the axis at height k. Distance to a base corner (half-diagonal 3√2) and to the top must match."],
+  ["pyth", "18 + k² = (4.5 − k)² → 18 = 20.25 − 9k → k = ¼. Radius 4.5 − ¼ = 17/4."],
+  ["", "17 + 4 = <b>21</b>."],
+] });
+AL("2022-II-4", { title: "Equal logs with different bases", topic: "Logarithms", ans: 112,
+  p: "A positive x (not 1/20 or 1/2) has log_{20x}(22x) = log_{2x}(202x). That common value is log₁₀(m/n) in lowest terms. Find m + n.",
+  sk: ["logs", "exprules"], tour: [
+  ["logs", "Call the common value t: (20x)^t = 22x and (2x)^t = 202x."],
+  ["exprules", "Divide: (20x/2x)^t = 22/202, so 10^t = 11/101."],
+  ["", "t = log₁₀(11/101). Answer <b>112</b>."],
+] });
+AL("2022-II-5", { title: "Prime-difference triangles", topic: "Counting", ans: 72,
+  p: "Twenty points on a circle are labeled 1 to 20 in order. Draw a segment between every two points whose labels differ by a prime. How many triangles have all three corners among the 20 points (and all three sides drawn)?",
+  sk: ["primes", "parity", "casework"], tour: [
+  ["parity", "Labels a &lt; b &lt; c: (b − a) + (c − b) = c − a, three primes with two adding to the third. Two odd primes add to an even number, so one of the small gaps is 2."],
+  ["primes", "So the gaps are 2 and p with p + 2 prime: twin primes (3, 5), (5, 7), (11, 13), (17, 19)."],
+  ["casework", "Gap order 2 then p or p then 2, and a from 1 to 20 − (p + 2): 2 · (15 + 13 + 7 + 1) = 72."],
+  ["", "<b>72</b>."],
+] });
+AL("2022-II-6", { title: "Spread of 100 ordered numbers", topic: "Inequalities", ans: 841,
+  p: "x₁ ≤ x₂ ≤ … ≤ x₁₀₀ are real with |x₁| + … + |x₁₀₀| = 1 and x₁ + … + x₁₀₀ = 0. The largest possible x₇₆ − x₁₆ is m/n in lowest terms. Find m + n.",
+  sk: ["absval", "amgm"], tour: [
+  ["absval", "Sum 0 and absolute sum 1 means the negatives add to −½ and the positives to ½."],
+  ["amgm", "x₁₆ is the biggest of the first 16, so it's at least their average: x₁₆ ≥ −(½)/16 = −1/32. x₇₆ is the smallest of the last 25: x₇₆ ≤ (½)/25 = 1/50."],
+  ["", "Both bounds hold at once with sixteen −1/32's, zeros, and twenty-five 1/50's: x₇₆ − x₁₆ = 1/50 + 1/32 = 41/800. Answer <b>841</b>."],
+] });
+AL("2022-II-7", { title: "Triangle of common tangents", topic: "Geometry", ans: 192,
+  p: "Circles of radius 6 and 24 touch from outside. Find the area of the triangle formed by their three common tangent lines.",
+  sk: ["tangent", "similar"], tour: [
+  ["similar", "The two outer tangents meet at a point E on the line of centers. Similar right triangles: E is 10 from the small center and 40 from the big one (ratio 6 : 24, centers 30 apart)."],
+  ["tangent", "The inner tangent is perpendicular to the line of centers at the touching point, 10 + 6 = 16 from E. Each outer tangent makes an angle with sin = 6/10 at E, so tan = 3/4."],
+  ["", "Half the base = 16 · ¾ = 12. Area = ½ · 24 · 16 = <b>192</b>."],
+] });
+AL("2022-II-8", { title: "Three floors pin down n", topic: "Floors", ans: 81, alt: [80],
+  p: "For how many positive integers n ≤ 600 is n uniquely determined by the values of ⌊n/4⌋, ⌊n/5⌋ and ⌊n/6⌋?",
+  sk: ["floor", "pie"], tour: [
+  ["floor", "Going from n − 1 to n, at least one of the three floors changes only when n is a multiple of 4, 5 or 6. So n is pinned down exactly when n is a multiple of 4, 5 or 6 and so is n + 1."],
+  ["pie", "Count n ≤ 600 with both n and n + 1 in the set of multiples of 4, 5 or 6, using the pattern of residues mod 60: 80 such n below 600."],
+  ["", "n = 600: 601 has the same floors, but 601 is outside the allowed range, so 600 also counts: <b>81</b>. (Both 80 and 81 were accepted.)"],
+] });
+AL("2022-II-9", { title: "Regions between two rows of points", topic: "Counting", ans: 244,
+  p: "Two parallel lines hold 7 points (top) and 5 points (bottom). Every top point is joined to every bottom point, and no point strictly between the lines is on more than two segments. (With 3 and 2 points there are 8 bounded regions.) How many bounded regions are there with 7 and 5?",
+  sk: ["comb", "patterns"], tour: [
+  ["comb", "Crossings: two segments cross exactly when they use two different top points and two different bottom points in “crossed” order: C(7, 2) · C(5, 2) = 210."],
+  ["patterns", "Add segments one at a time: each new segment adds one region plus one for every crossing it makes. Start from the first two outer segments. Result: bounded regions = crossings + segments − 1."],
+  ["", "Check: 3 and 2 gives 3 + 6 − 1 = 8 ✓. Here 210 + 35 − 1 = <b>244</b>."],
+] });
+AL("2022-II-10", { title: "A sum of binomials of binomials", topic: "Binomial identities", ans: 4,
+  p: "Find the remainder when C(C(3,2), 2) + C(C(4,2), 2) + ⋯ + C(C(40,2), 2) is divided by 1000.",
+  sk: ["binom", "series"], tour: [
+  ["binom", "Test small cases: C(3, 2) = 3, C(6, 2) = 15, C(10, 2) = 45, and 3 · C(4, 4) = 3, 3 · C(5, 4) = 15, 3 · C(6, 4) = 45. So C(C(k, 2), 2) = 3 · C(k + 1, 4)."],
+  ["series", "Hockey stick: C(4, 4) + C(5, 4) + ⋯ + C(41, 4) = C(42, 5) = 850668."],
+  ["", "3 · 850668 = 2552004 → <b>4</b>."],
+] });
+AL("2022-II-11", { title: "Bisectors meeting at a midpoint", topic: "Geometry", ans: 180,
+  p: "Convex quadrilateral ABCD has AB = 2, AD = 7, CD = 3, and the bisectors of the acute angles DAB and ADC meet at the midpoint M of BC. Find the square of the area of ABCD.",
+  sk: ["bisector", "trigid", "area"], tour: [
+  ["bisector", "Reflect B across line AM: it lands on AD at B′ with AB′ = 2. Reflect C across DM: C′ on AD with DC′ = 3. So B′C′ = 2, and MB′ = MB = MC = MC′: M is above the middle of B′C′. Put M = (3, h) with A = (0, 0), D = (7, 0)."],
+  ["angles", "The reflections copy angles, and B, M, C are in a line, so ∠AMD = 90° + ½∠B′MC′."],
+  ["trigid", "tan∠AMD = tan(α + β) with tan α = 3/h, tan β = 4/h: 7h/(h² − 12). And tan(90° + φ) = −h. So 7 = 12 − h², h² = 5."],
+  ["area", "Area = [ABM] + [AMD] + [MCD] = 2[AMD] − [MB′C′] = 7√5 − √5 = 6√5."],
+  ["", "(6√5)² = <b>180</b>."],
+] });
+AL("2022-II-12", { title: "Two ellipses that meet", topic: "Conics", ans: 23,
+  p: "Real a > 4 and b > 1 are such that some point (x, y) lies on both x²/a² + y²/(a² − 16) = 1 and (x − 20)²/(b² − 1) + (y − 11)²/b² = 1. Find the smallest possible a + b.",
+  sk: ["conics", "coords"], tour: [
+  ["conics", "Find the foci: the first ellipse has foci (±4, 0), so its points have distance sum 2a to them. The second has foci (20, 10) and (20, 12), distance sum 2b."],
+  ["coords", "A shared point P: 2a + 2b = sum of distances to all four foci. Pair them across: P(−4, 0) + P(20, 10) ≥ 26 and P(4, 0) + P(20, 12) ≥ 20 (straight lines are shortest)."],
+  ["", "2(a + b) ≥ 46, reached where those two segments cross. a + b = <b>23</b>."],
+] });
+AL("2022-II-13", { title: "A coefficient in a polynomial quotient", topic: "Generating functions", ans: 220,
+  p: "There's a polynomial P(x) with integer coefficients equal to (x²³¹⁰ − 1)⁶ / [(x¹⁰⁵ − 1)(x⁷⁰ − 1)(x⁴² − 1)(x³⁰ − 1)] for 0 &lt; x &lt; 1. Find the coefficient of x²⁰²² in P(x).",
+  sk: ["poly", "crt", "stars"], tour: [
+  ["poly", "For powers below 2310 the top is just 1, and 1/(1 − xᵏ) = 1 + xᵏ + x²ᵏ + …. So the coefficient counts solutions of 105a + 70b + 42c + 30d = 2022 in nonnegative integers."],
+  ["crt", "Look mod 2, 3, 5, 7: a is even, b ≡ 0 mod 3, c ≡ 1 mod 5, d ≡ 3 mod 7. Write a = 2a′, b = 3b′, c = 5c′ + 1, d = 7d′ + 3."],
+  ["stars", "Then 210(a′ + b′ + c′ + d′) + 132 = 2022 → a′ + b′ + c′ + d′ = 9: C(12, 3) = <b>220</b>."],
+] });
+AL("2022-II-14", { title: "Fewest stamps for every amount", topic: "Number theory", ans: 188,
+  p: "For a &lt; b &lt; c, consider stamp collections with at least one stamp of each value a, b, c cents. If some collection can pay every whole amount from 1 to 1000 cents, let f(a, b, c) be the fewest stamps in such a collection. Find the sum of the three smallest c for which f(a, b, c) = 97 for some a, b.",
+  sk: ["casework", "floor"], tour: [
+  ["casework", "To pay 1 cent you need a = 1. With x ones, y b's and z c's, every amount up to 1000 is payable when x ≥ b − 1, x + by ≥ c − 1 and x + by + cz ≥ 1000."],
+  ["floor", "For fixed b and c, take x = b − 1, the fewest b's that reach c − 1, then z = ⌈(1000 − x − by)/c⌉. Scan c upward and check whether some b gives 97."],
+  ["casework", "c = 11 (b = 7: 6 ones, one 7, ninety 11's), c = 88 and c = 89 (b = 87) are the first three."],
+  ["", "11 + 88 + 89 = <b>188</b>."],
+] });
+AL("2022-II-15", { title: "A hexagon on a circle through two centers", topic: "Geometry", ans: 140,
+  p: "Circles ω₁ and ω₂ with centers O₁ and O₂ touch from outside, and O₁O₂ = 15. A circle Ω through O₁ and O₂ meets ω₁ at B and C and ω₂ at A and D, so that ABO₁CDO₂ is a convex hexagon with AB = 2 and CD = 16. Find its area.",
+  sk: ["cyclic", "trig", "area"], tour: [
+  ["cyclic", "All six points are on Ω, with sides AB = 2, BO₁ = O₁C = r₁, CD = 16, DO₂ = O₂A = r₂, and r₁ + r₂ = 15. Shuffling the sides of a polygon inscribed in a circle doesn't change its area."],
+  ["cyclic", "Reorder the sides as 2, r₁, r₂, 16, r₂, r₁ (mirror symmetric). The chord across 2, r₁, r₂ spans the same arc as O₂ABO₁, so it has length O₁O₂ = 15."],
+  ["pyth", "That leaves an isosceles trapezoid with bases 2 and 16 and diagonals 15: height 12, area 108, legs √193, plus two triangles with sides r₁, r₂, √193."],
+  ["trig", "Ω's radius is 5√193/8, so the leg's arc gives sin = 4/5. Law of Cosines: 193 = 225 − 2r₁r₂(1 − 3/5), so r₁r₂ = 40 and each triangle has area ½ · 40 · 4/5 = 16."],
+  ["", "108 + 32 = <b>140</b>."],
+] });
+/* AIME links: 2021 AIME I and II. Problems restated in our own words (same math); official wording on AoPS.
+   Every answer was checked by computer. */
+
+/* ----- 2021 AIME I ----- */
+AL("2021-I-1", { title: "Winning streaks in six races", topic: "Probability", ans: 97,
+  p: "Zou and Chou run 6 races. Zou wins the first. After that, whoever won the previous race wins the next with probability 2/3 (the loser of the previous race wins with probability 1/3). The probability that Zou wins exactly 5 of the 6 races is m/n in lowest terms. Find m + n.",
+  sk: ["condprob", "casework"], tour: [
+  ["casework", "Zou loses exactly one of races 2–6. Split by which race."],
+  ["condprob", "Multiply along the path. Lose race k &lt; 6: one W→L switch (⅓), one L→W switch (⅓), three W→W (⅔ each): 8/243. Four such k: 32/243."],
+  ["condprob", "Lose race 6: four W→W then W→L: (⅔)⁴ · ⅓ = 16/243."],
+  ["", "48/243 = 16/81. Answer <b>97</b>."],
+] });
+AL("2021-I-2", { title: "Two crossing rectangles", topic: "Geometry", ans: 109,
+  p: "Rectangle ABCD has AB = 3 and BC = 11. Rectangle AECF has AF = 7 and FC = 9, sharing diagonal AC with the first (E is below BC's line side, F above, as in the official figure). The area of the region inside both rectangles is m/n in lowest terms. Find m + n.",
+  sk: ["similar", "pyth", "area"], tour: [
+  ["", "The overlap is a parallelogram with corners A, X, C, Y, where X = AE ∩ BC. Find BX = x."],
+  ["similar", "Right triangles ABX and CEX share the angle at X: similar with ratio AB : CE = 3 : 7. So EX = 7x/3 and AX = 9 − 7x/3."],
+  ["pyth", "In ABX: 9 + x² = (9 − 7x/3)². That gives 20x² − 189x + 324 = 0, so x = 9/4 (the other root is too big)."],
+  ["area", "Overlap = base XC × height = (11 − 9/4) · 3 = 105/4. Answer <b>109</b>."],
+] });
+AL("2021-I-3", { title: "Differences of two powers of 2", topic: "Number theory", ans: 50,
+  p: "How many positive integers less than 1000 are the difference of two integer powers of 2?",
+  sk: ["bases", "casework"], tour: [
+  ["bases", "2ᵃ − 2ᵇ = 2ᵇ(2ᵏ − 1) with k = a − b ≥ 1. In binary that's k ones followed by b zeros, so different (k, b) give different numbers."],
+  ["casework", "Count b for each k with 2ᵇ(2ᵏ − 1) &lt; 1000: k = 1..9 give 10, 9, 8, 7, 6, 4, 3, 2, 1."],
+  ["", "Total <b>50</b>."],
+] });
+AL("2021-I-4", { title: "Three piles of coins", topic: "Counting", ans: 331,
+  p: "In how many ways can 66 identical coins be split into three nonempty piles with fewer coins in the first pile than the second, and fewer in the second than the third?",
+  sk: ["stars", "casework"], tour: [
+  ["stars", "Piles a &lt; b &lt; c: write a = x, b = x + y, c = x + y + z with x, y, z ≥ 1. Then 3x + 2y + z = 66."],
+  ["casework", "For each x, y can be 1 up to ⌊(65 − 3x)/2⌋, and z is then forced. x = 1..21 give 31, 29, 28, 26, 25, …, 2, 1."],
+  ["", "Sum <b>331</b>."],
+] });
+AL("2021-I-5", { title: "Special arithmetic sequences", topic: "Integer equations", ans: 31,
+  p: "Call a strictly increasing three-term arithmetic sequence of integers special if the sum of the squares of its terms equals the middle term times the square of the common difference. Find the sum of the third terms of all special sequences.",
+  sk: ["seqs", "dioph", "gcd"], tour: [
+  ["seqs", "Terms a − d, a, a + d with d &gt; 0. Squares add to 3a² + 2d², so 3a² + 2d² = ad², which gives d² = 3a²/(a − 2)."],
+  ["gcd", "a − 2 must divide 3a². Since a ≡ 2 mod (a − 2), that means a − 2 divides 3 · 4 = 12, with a − 2 > 0."],
+  ["dioph", "a = 3, 4, 5, 6, 8, 14 give d² = 27, 24, 25, 27, 32, 49. Perfect squares: a = 5, d = 5 and a = 14, d = 7."],
+  ["", "Third terms 10 and 21: <b>31</b>."],
+] });
+AL("2021-I-6", { title: "A point near a cube", topic: "3D coordinates", ans: 192,
+  p: "AB, AC and AD are edges of a cube and AG is the diagonal through the cube's center. Point P has BP = 60√10, CP = 60√5, DP = 120√2 and GP = 36√7. Find AP.",
+  sk: ["coords", "solid3d"], tour: [
+  ["coords", "A = (0, 0, 0), B, C, D at distance s along the axes, G = (s, s, s). With P = (x, y, z) and AP² = r²: BP² = r² − 2sx + s², and so on."],
+  ["solid3d", "BP² + CP² + DP² = 3r² − 2s(x + y + z) + 3s², while GP² = r² − 2s(x + y + z) + 3s². Subtract: the unknown s and coordinates cancel, leaving 2r²."],
+  ["", "2r² = 36000 + 18000 + 28800 − 9072 = 73728, r² = 36864, AP = <b>192</b>."],
+] });
+AL("2021-I-7", { title: "When sin(mx) + sin(nx) = 2", topic: "Trig", ans: 63,
+  p: "How many pairs (m, n) of positive integers with 1 ≤ m &lt; n ≤ 30 allow some real x with sin(mx) + sin(nx) = 2?",
+  sk: ["unitcirc", "mod", "gcd"], tour: [
+  ["unitcirc", "Both sines must equal 1: mx = 90° + 360°a and nx = 90° + 360°b. So n/m = (1 + 4b)/(1 + 4a), a ratio of two numbers that are 1 mod 4."],
+  ["gcd", "Cancel common factors: m and n must have the same power of 2, and their odd parts must leave the same remainder mod 4."],
+  ["mod", "Count pairs in 1..30: group by power of 2, then by odd part mod 4, and add C(group size, 2)."],
+  ["", "<b>63</b>."],
+] });
+AL("2021-I-8", { title: "Twelve solutions of a nested absolute value", topic: "Absolute value", ans: 57,
+  p: "How many integers c make the equation ||20|x| − x²| − c| = 21 have exactly 12 distinct real solutions?",
+  sk: ["absval", "funcs"], tour: [
+  ["funcs", "Graph f(x) = |20|x| − x²|: zero at 0 and ±20, humps of height 100 at ±10, rising beyond ±20."],
+  ["absval", "The equation means f(x) = c + 21 or f(x) = c − 21. Count solutions of f(x) = k: 6 when 0 &lt; k &lt; 100, 4 when k = 100, 2 when k &gt; 100, 3 when k = 0."],
+  ["absval", "12 = 6 + 6: both c + 21 and c − 21 must be strictly between 0 and 100: 21 &lt; c &lt; 79."],
+  ["", "c = 22..78: <b>57</b>."],
+] });
+AL("2021-I-9", { title: "Distances from a trapezoid's corner", topic: "Geometry", ans: 567,
+  p: "ABCD is an isosceles trapezoid with AD = BC and AB &lt; CD. The distances from A to lines BC, CD and BD are 15, 18 and 10. Let K be its area. Find √2 · K.",
+  sk: ["area", "coords", "pyth"], tour: [
+  ["area", "Triangle ABC and ABD both have base AB and height 18. Writing their areas with other bases: AB · 18 = BC · 15 = BD · 10. So BC = 6u/5 and BD = 9u/5 with u = AB."],
+  ["coords", "D = (0, 0), C = (c, 0), A = (p, 18), B = (p + u, 18) with c = u + 2p. Then BC² = p² + 324 and BD² = (u + p)² + 324."],
+  ["pyth", "Subtract: u² + 2up = 45u²/25 → p = 2u/5. Then 4u²/25 + 324 = 36u²/25 → u = 45/(2√2)."],
+  ["", "K = ½(u + u + 2p) · 18 = 126u/5 = 567/√2, so √2 K = <b>567</b>."],
+] });
+AL("2021-I-10", { title: "Fractions that drift by 18 and 19", topic: "Sequences", ans: 59,
+  p: "a₁ = 2020/2021. If aₖ = m/n in lowest terms, then aₖ₊₁ = (m + 18)/(n + 19). Find the sum of all j for which aⱼ can be written as t/(t + 1) for a positive integer t.",
+  sk: ["gcd", "recseq"], tour: [
+  ["recseq", "Start from t/(t + 1). Each step adds 18 on top and 19 below, so after k steps the gap is k + 1: (t + 18k)/(t + 18k + k + 1), until it reduces."],
+  ["gcd", "It reduces when gcd(t + 18k, k + 1) &gt; 1, and gcd(t + 18k, k + 1) = gcd(t − 18, k + 1). The first k + 1 sharing a prime with t − 18 is where it can snap back to the t/(t + 1) form."],
+  ["gcd", "t = 2020: 2002 = 2·7·11·13, k + 1 = 2 → j = 2, t = 1019. t − 18 = 1001 → k + 1 = 7 → j = 8, t = 161. 143 → 11 → j = 18, t = 31. 13 → j = 30, t = 19. Then t − 18 = 1: never again."],
+  ["", "j = 1, 2, 8, 18, 30: sum <b>59</b>."],
+] });
+AL("2021-I-11", { title: "Feet of perpendiculars in a cyclic quadrilateral", topic: "Geometry", ans: 301,
+  p: "Cyclic quadrilateral ABCD has AB = 4, BC = 5, CD = 6, DA = 7. A₁ and C₁ are the feet of the perpendiculars from A and C to BD; B₁ and D₁ are the feet from B and D to AC. The perimeter of A₁B₁C₁D₁ is m/n in lowest terms. Find m + n.",
+  sk: ["inscribed", "cyclic", "trig"], tour: [
+  ["inscribed", "A₁ and B₁ both see AB at a right angle, so they're on the circle with diameter AB. Chasing angles shows A₁B₁ = AB · cos θ, where θ is the angle between the diagonals. Same for every side: A₁B₁C₁D₁ is ABCD shrunk by cos θ."],
+  ["cyclic", "Ptolemy: AC · BD = 4 · 6 + 5 · 7 = 59. Brahmagupta: area = √(7 · 6 · 5 · 4) = √840."],
+  ["trig", "Area = ½ AC · BD · sin θ → sin θ = 2√840/59, so cos θ = √(3481 − 3360)/59 = 11/59."],
+  ["", "Perimeter = 22 · 11/59 = 242/59. Answer <b>301</b>."],
+] });
+AL("2021-I-12", { title: "Three frogs on a 12-gon", topic: "Expected value", ans: 19,
+  p: "Three frogs sit at vertices 4, 8 and 12 of a regular 12-gon. Each minute all three jump at once to a random neighboring vertex (each direction equally likely). They stop as soon as two frogs land on the same vertex. The expected number of minutes is m/n in lowest terms. Find m + n.",
+  sk: ["states", "ev"], tour: [
+  ["states", "Only the gaps between frogs matter: (4, 4, 4) at the start, then (2, 4, 6) or (2, 2, 8), or stopped. Work out the 8 jump combinations from each."],
+  ["states", "From (4,4,4): stay ¼, go to (2,4,6) ¾. From (2,4,6): stay ½, (4,4,4) ⅛, (2,2,8) ⅛, stop ¼. From (2,2,8): stay ¼, (2,4,6) ¼, stop ½."],
+  ["ev", "E₁ = 1 + ¼E₁ + ¾E₂, E₂ = 1 + ½E₂ + ⅛E₁ + ⅛E₃, E₃ = 1 + ¼E₃ + ¼E₂. Solve: E₂ = 4, E₁ = 16/3."],
+  ["", "16 + 3 = <b>19</b>."],
+] });
+AL("2021-I-13", { title: "A circle cut by a radical axis", topic: "Geometry", ans: 672,
+  p: "Circles ω₁ and ω₂ with radii 961 and 625 meet at A and B. A third circle ω touches both from outside. Line AB meets ω at P and Q, and the minor arc PQ is 120°. Find the distance between the centers of ω₁ and ω₂.",
+  sk: ["power", "tangent", "inscribed"], tour: [
+  ["power", "Line AB is the radical axis: points with equal power to ω₁ and ω₂. For any point X, power₁(X) − power₂(X) = 2d · (distance from X to line AB), where d is the distance between the centers."],
+  ["tangent", "ω's center O is r + 961 from O₁ and r + 625 from O₂. So power₁(O) − power₂(O) = (r + 961)² − 961² − (r + 625)² + 625² = 672r."],
+  ["inscribed", "A 120° arc means chord PQ is r cos 60° = r/2 from O."],
+  ["", "672r = 2d · r/2 → d = <b>672</b>."],
+] });
+AL("2021-I-14", { title: "Divisor sums minus 1", topic: "Number theory", ans: 125,
+  p: "σ(a) is the sum of the positive divisors of a. Let n be the least positive integer for which σ(aⁿ) − 1 is divisible by 2021 for every positive integer a. Find the sum of the primes in n's prime factorization.",
+  sk: ["divsum", "euler", "crt"], tour: [
+  ["crt", "2021 = 43 · 47: handle each prime separately."],
+  ["divsum", "Test a = p prime: σ(pⁿ) − 1 = p + p² + ⋯ + pⁿ. If p ≡ 1 mod 43, that's ≡ n, so 43 | n."],
+  ["euler", "If p is a primitive root mod 43, p(pⁿ − 1)/(p − 1) ≡ 0 needs pⁿ ≡ 1, so 42 | n. Same for 47: 47 | n and 46 | n."],
+  ["", "n = lcm(42, 43, 46, 47) = 2 · 3 · 7 · 23 · 43 · 47. Sum 2 + 3 + 7 + 23 + 43 + 47 = <b>125</b>."],
+] });
+AL("2021-I-15", { title: "Two parabolas on a circle", topic: "Conics", ans: 285,
+  p: "S is the set of positive integers k for which y = x² − k and x = 2(y − 20)² − k meet at four distinct points that lie on a circle of radius at most 21. Find the least element of S plus the greatest.",
+  sk: ["conics", "coords"], tour: [
+  ["conics", "Add the equations in the form x² = y + k and (y − 20)² = (x + k)/2. Any shared point satisfies x² + (y − 20)² = y + k + (x + k)/2, which is a circle."],
+  ["coords", "Complete the squares: (x − ¼)² + (y − 41/2)² = 3k/2 + 325/16. Radius ≤ 21 means 3k/2 ≤ 441 − 325/16, so k ≤ 280."],
+  ["conics", "Four crossings need the parabolas to overlap enough: checking small k, k = 5 is the first that gives four points."],
+  ["", "5 + 280 = <b>285</b>."],
+] });
+
+/* ----- 2021 AIME II ----- */
+AL("2021-II-1", { title: "Average three-digit palindrome", topic: "Averages", ans: 550,
+  p: "Find the mean of all three-digit palindromes (numbers like 777 or 383).",
+  sk: ["mean", "digits"], tour: [
+  ["digits", "A palindrome aba is 101a + 10b with a = 1..9, b = 0..9."],
+  ["mean", "Pair aba with (10 − a)(9 − b)(10 − a): each pair adds to 101 · 10 + 10 · 9 = 1100. So the mean is 1100/2."],
+  ["", "<b>550</b>."],
+] });
+AL("2021-II-2", { title: "Isosceles triangle beside an equilateral one", topic: "Geometry", ans: 336,
+  p: "Equilateral triangle ABC has side 840. D is on the same side of BC as A with BD ⊥ BC. The line through D parallel to BC meets AB at E and AC at F. G is on that line beyond F, triangle AFG is isosceles, and area(AFG) : area(BED) = 8 : 9. Find AF.",
+  sk: ["special", "area"], tour: [
+  ["", "Triangle AEF is equilateral (EF ∥ BC). Let AF = x, so BE = 840 − x."],
+  ["special", "In BED: angle at D is 90°, angle at B is 90° − 60° = 30°. A 30-60-90 triangle: DE = BE/2, BD = (√3/2)BE. Area = (√3/8)BE²."],
+  ["area", "Angle AFG = 120°, so the isosceles triangle has FA = FG = x and area ½x² sin 120° = (√3/4)x²."],
+  ["", "Ratio 2x²/BE² = 8/9 → x/BE = 2/3 → 3x = 2(840 − x) → x = <b>336</b>."],
+] });
+AL("2021-II-3", { title: "Cyclic products divisible by 3", topic: "Counting", ans: 80,
+  p: "How many orderings x₁, …, x₅ of 1, 2, 3, 4, 5 make x₁x₂x₃ + x₂x₃x₄ + x₃x₄x₅ + x₄x₅x₁ + x₅x₁x₂ a multiple of 3?",
+  sk: ["mod", "perm"], tour: [
+  ["mod", "Mod 3 the numbers are 1, 2, 0, 1, 2. Any product containing the 3 is 0, so only the two windows missing the 3's spot matter."],
+  ["mod", "If the 3 is at spot i, those windows are (i+1, i+2, i+3) and (i+2, i+3, i+4). Their sum is x_{i+2}x_{i+3}(x_{i+1} + x_{i+4}), so x_{i+1} + x_{i+4} ≡ 0: one is 1 mod 3 and the other 2 mod 3."],
+  ["perm", "Spot for 3: 5. Fill i+1 and i+4 with one of {1, 4} and one of {2, 5} in some order: 2 · 2 · 2 = 8. The middle two: 2."],
+  ["", "5 · 8 · 2 = <b>80</b>."],
+] });
+AL("2021-II-4", { title: "Two cubics sharing a complex root", topic: "Polynomials", ans: 330,
+  p: "Real a, b, c, d make −20 a root of x³ + ax + b and −21 a root of x³ + cx² + d. The two cubics share a complex root m + √n · i with positive integers m, n. Find m + n.",
+  sk: ["vieta", "complex"], tour: [
+  ["complex", "Real coefficients: complex roots come in conjugate pairs z, z̄. So the first cubic's roots are −20, z, z̄ and the second's −21, z, z̄."],
+  ["vieta", "First cubic has no x² term: −20 + z + z̄ = 0 → 2m = 20, m = 10."],
+  ["vieta", "Second has no x term: −21(z + z̄) + zz̄ = 0 → |z|² = 420 → 100 + n = 420, n = 320."],
+  ["", "<b>330</b>."],
+] });
+AL("2021-II-5", { title: "Obtuse triangles with sides 4 and 10", topic: "Trig", ans: 736,
+  p: "For s &gt; 0, τ(s) is the set of obtuse triangles with area s and two sides of lengths 4 and 10. The set of s for which τ(s) is nonempty but all its triangles are congruent is an interval [a, b). Find a² + b².",
+  sk: ["trig", "casework"], tour: [
+  ["trig", "Area = ½ · 4 · 10 · sin θ = 20 sin θ with θ between the two sides. For s &lt; 20 there are two angles, θ and 180° − θ."],
+  ["casework", "180° − θ is obtuse: always a valid triangle. θ (acute) gives an obtuse triangle only if the angle opposite 10 is obtuse: third side² &lt; 84, i.e. 116 − 80 cos θ &lt; 84, cos θ &gt; 0.4."],
+  ["trig", "Exactly one shape means θ must fail: cos θ ≤ 0.4, sin θ ≥ √0.84, s ≥ 20√0.84 = √336. And s &lt; 20."],
+  ["", "a² + b² = 336 + 400 = <b>736</b>."],
+] });
+AL("2021-II-6", { title: "Pairs of subsets with a product rule", topic: "Counting", ans: 454,
+  p: "Count ordered pairs (A, B) of subsets of {1, 2, 3, 4, 5} with |A| · |B| = |A ∩ B| · |A ∪ B|.",
+  sk: ["pie", "bij"], tour: [
+  ["", "Let i = |A ∩ B|, x = |A only|, y = |B only|. Then (i + x)(i + y) = i(i + x + y) simplifies to xy = 0: A ⊆ B or B ⊆ A."],
+  ["bij", "Pairs with A ⊆ B: each element is in neither, B only, or both: 3⁵ = 243. Same for B ⊆ A."],
+  ["pie", "A = B was counted twice: 2⁵ = 32. 243 + 243 − 32 = <b>454</b>."],
+] });
+AL("2021-II-7", { title: "Four numbers from symmetric sums", topic: "Algebra", ans: 145,
+  p: "Reals a, b, c, d satisfy a + b = −3, ab + bc + ca = −4, abc + bcd + cda + dab = 14 and abcd = 30. Then a² + b² + c² + d² = m/n in lowest terms. Find m + n.",
+  sk: ["systems", "vieta", "identity"], tour: [
+  ["identity", "Group by q = ab: ab + c(a + b) = q − 3c = −4, ab(c + d) + cd(a + b) = q(c + d) − 3cd = 14, and q · cd = 30."],
+  ["systems", "q = 3c − 4, then d = (3c² − 4c − 14)/4, and q · c · d = 30. Try small values: c = −2 gives q = −10, d = 3/2, and (−10)(−2)(3/2) = 30 ✓."],
+  ["vieta", "a, b are roots of t² + 3t − 10: 2 and −5."],
+  ["", "4 + 25 + 4 + 9/4 = 141/4. Answer <b>145</b>."],
+] });
+AL("2021-II-8", { title: "An ant that never turns back", topic: "Probability", ans: 49,
+  p: "An ant starts at a vertex on the bottom face of a cube and walks along edges. Its first move goes to any of the 3 neighbors; after that it never returns to the vertex it just left, choosing between the other 2 neighbors equally. The probability that after exactly 8 moves it's on the top face is m/n in lowest terms. Find m + n.",
+  sk: ["states", "rec"], tour: [
+  ["states", "Track two things: top or bottom, and whether the last move was vertical. After a vertical move, both allowed moves are horizontal. After a horizontal move, one choice is vertical and one horizontal."],
+  ["rec", "Move 1: vertical ⅓, horizontal ⅔. Then pass the probabilities forward move by move (vertical → horizontal with probability 1; horizontal → vertical ½, horizontal ½), flipping top/bottom on each vertical move."],
+  ["", "After 8 moves the top-face total is 17/32. Answer <b>49</b>."],
+] });
+AL("2021-II-9", { title: "gcd of 2ᵐ + 1 and 2ⁿ − 1", topic: "Number theory", ans: 295,
+  p: "Count ordered pairs (m, n) with m, n in {1, …, 30} such that gcd(2ᵐ + 1, 2ⁿ − 1) ≠ 1.",
+  sk: ["gcd", "euler"], tour: [
+  ["euler", "A prime p dividing both has 2ᵐ ≡ −1 and 2ⁿ ≡ 1 mod p. So the order of 2 mod p divides 2m but not m, and divides n. That happens (for some p) exactly when n has more factors of 2 than m."],
+  ["gcd", "Group 1..30 by the power of 2: 15 odd, 8 with one 2, 4 with two, 2 with three, 1 with four (16)."],
+  ["", "n above m: 8 · 15 + 4 · 23 + 2 · 27 + 1 · 29 = 120 + 92 + 54 + 29 = <b>295</b>."],
+] });
+AL("2021-II-10", { title: "Three balls between two planes", topic: "3D geometry", ans: 335,
+  p: "Two balls of radius 36 and one of radius 13 each touch the other two and also touch two planes P and Q, which meet along line ℓ. The distance from ℓ to the point where the radius-13 ball touches P is m/n in lowest terms. Find m + n.",
+  sk: ["solid3d", "tangent", "pyth"], tour: [
+  ["solid3d", "A ball touching both planes has its center on the plane halfway between them, at distance r/sin φ from ℓ (φ = half the angle between the planes)."],
+  ["pyth", "The two big balls sit side by side along ℓ, 72 apart; the small ball sits between them. Small-to-big: 36² + ((36 − 13)/sin φ)² = 49², so (23/sin φ)² = 1105, sin² φ = 529/1105."],
+  ["tangent", "The small ball touches P at distance (13/sin φ) · cos φ = 13 cot φ from ℓ. cot² φ = 576/529, cot φ = 24/23."],
+  ["", "13 · 24/23 = 312/23. Answer <b>335</b>."],
+] });
+AL("2021-II-11", { title: "Four logical students", topic: "Logic", ans: 258,
+  p: "A teacher gives each of four perfectly logical students a different number from a set S of four consecutive two-digit integers. She announces that some number in S is divisible by 6 and a different one by 7. Asked if they can deduce S, all four say no. Hearing that, each one can then deduce S. Find the sum of all possible values of the greatest element of S.",
+  sk: ["casework", "patterns"], tour: [
+  ["casework", "List every run of four consecutive two-digit numbers with a multiple of 6 and a different multiple of 7: 26 runs, such as 11–14, 12–15, 18–21, …"],
+  ["patterns", "“All say no” means every number in S appears in at least two candidate runs. That leaves runs sitting in the middle of a cluster of overlapping candidates."],
+  ["casework", "“Now everyone knows” means each number is in exactly one of the survivors. That leaves 34–37, 47–50, 76–79, 89–92."],
+  ["", "37 + 50 + 79 + 92 = <b>258</b>."],
+] });
+AL("2021-II-12", { title: "Angle between a quadrilateral's diagonals", topic: "Geometry", ans: 47,
+  p: "A convex quadrilateral has area 30 and sides 5, 6, 9, 7 in that order. θ is the acute angle between its diagonals. tan θ = m/n in lowest terms. Find m + n.",
+  sk: ["coords", "trig", "area"], tour: [
+  ["area", "Any convex quadrilateral: Area = ½ · d₁ · d₂ · sin θ, so d₁d₂ sin θ = 60."],
+  ["coords", "Vector fact: the dot product of the diagonals is ½|(b² + d²) − (a² + c²)| in size: ½|36 + 49 − 25 − 81| = 21/2. So d₁d₂ cos θ = 21/2."],
+  ["trig", "Divide: tan θ = 60/(21/2) = 40/7."],
+  ["", "<b>47</b>."],
+] });
+AL("2021-II-13", { title: "2ⁿ + 5ⁿ − n divisible by 1000", topic: "Number theory", ans: 797,
+  p: "Find the smallest positive integer n for which 2ⁿ + 5ⁿ − n is a multiple of 1000.",
+  sk: ["crt", "euler", "mod"], tour: [
+  ["crt", "Split 1000 = 8 · 125 and solve each."],
+  ["mod", "Mod 8 (n ≥ 3, so 2ⁿ ≡ 0): 5ⁿ ≡ n. 5ⁿ is 5 for odd n and 1 for even n, so n ≡ 5 mod 8."],
+  ["euler", "Mod 125 (5ⁿ ≡ 0): 2ⁿ ≡ n. 2 has order 100 mod 125, so 2ⁿ depends on n mod 100. Search n ≡ 5 mod 8 for 2ⁿ ≡ n mod 125."],
+  ["", "n = 797: 797 ≡ 5 mod 8, and 2⁷⁹⁷ ≡ 2⁹⁷ ≡ 47 ≡ 797 mod 125. Answer <b>797</b>."],
+] });
+AL("2021-II-14", { title: "Angles with tangent and centroid", topic: "Geometry", ans: 592,
+  p: "Acute triangle ABC has circumcenter O and centroid G. X is where the tangent to the circumcircle at A meets the line through G perpendicular to GO. Y is where line XG meets BC. Angles ABC, BCA and XOY are in the ratio 13 : 2 : 17. ∠BAC = m/n degrees in lowest terms. Find m + n.",
+  sk: ["inscribed", "angles", "tangent"], tour: [
+  ["inscribed", "∠XAO = 90° (tangent) and ∠XGO = 90°, so A and G are on the circle with diameter XO. With M the midpoint of BC, ∠OMY = 90° = ∠OGY, so G and M are on the circle with diameter OY."],
+  ["inscribed", "So ∠XOG = ∠XAG and ∠GOY = ∠GMY (same arcs). ∠XOY is the sum of the angle between the tangent and the median and the angle between the median and BC."],
+  ["tangent", "Those two plus the angle between the tangent and BC (which is B − C) make a triangle: ∠XOY = 180° − (B − C)."],
+  ["angles", "17x = 180 − 11x → x = 45/7. A = 180 − 15x = 585/7."],
+  ["", "585 + 7 = <b>592</b>."],
+] });
+AL("2021-II-15", { title: "Counting steps to the next square", topic: "Number theory", ans: 258,
+  p: "f(n) = √n if n is a perfect square, otherwise 1 + f(n + 1). g(n) = √n if n is a perfect square, otherwise 2 + g(n + 2). Find the least positive n with f(n)/g(n) = 4/7.",
+  sk: ["parity", "dioph"], tour: [
+  ["", "f(n) = k + d where k² is the next square at or after n and d = k² − n. g jumps by 2, so it stops at the next square with the same parity as n."],
+  ["parity", "If d is even, g(n) = f(n) (ratio 1). So d is odd and g lands on (k + 1)²: g = (k + 1) + (k + 1)² − n = 3k + 2 + d."],
+  ["dioph", "7(k + d) = 4(3k + 2 + d) → d = (5k + 8)/3. Need d odd and d ≤ 2k − 2 (so n is past (k − 1)²). k = 17 is the first: d = 31."],
+  ["", "n = 289 − 31 = <b>258</b>."],
+] });
+/* AIME links: 2020 AIME I and II. Problems restated in our own words (same math); official wording on AoPS.
+   Every answer was checked by computer. */
+
+/* ----- 2020 AIME I ----- */
+AL("2020-I-1", { title: "A chain of equal segments", topic: "Geometry", ans: 547,
+  p: "In triangle ABC, AB = AC. Point D is on AC and point E is on AB with AE = ED = DB = BC. Angle ABC is m/n degrees in lowest terms. Find m + n.",
+  sk: ["angles"], tour: [
+  ["angles", "Call ∠A = x. AE = ED makes triangle AED isosceles: ∠EDA = x, so the outside angle ∠BED = 2x."],
+  ["angles", "ED = DB: ∠EBD = 2x. Then ∠BDC, the outside angle of triangle ABD, is x + 2x = 3x."],
+  ["angles", "DB = BC: ∠BCD = ∠BDC = 3x. So ∠B = ∠C = 3x and x + 3x + 3x = 180, x = 180/7."],
+  ["", "∠ABC = 540/7. Answer <b>547</b>."],
+] });
+AL("2020-I-2", { title: "Three logs in a geometric sequence", topic: "Logarithms", ans: 17,
+  p: "There is exactly one positive real x for which log₈(2x), log₄ x and log₂ x, in that order, form a geometric sequence with positive ratio. x = m/n in lowest terms. Find m + n.",
+  sk: ["logs", "seqs"], tour: [
+  ["logs", "Put everything in base 2 with L = log₂ x: the three terms are (1 + L)/3, L/2 and L."],
+  ["seqs", "Geometric means middle² = first · third: L²/4 = L(1 + L)/3. L = 0 gives ratio 0, so divide by L: 3L = 4 + 4L, L = −4."],
+  ["seqs", "Check the ratio: (−2)/(−1) = 2, positive ✓. x = 2⁻⁴ = 1/16."],
+  ["", "<b>17</b>."],
+] });
+AL("2020-I-3", { title: "Same number in base 11 and base 8", topic: "Bases", ans: 621,
+  p: "A positive integer N is written abc in base 11 and 1bca in base 8 (same digits a, b, c). Find the smallest such N, in base ten.",
+  sk: ["bases", "dioph"], tour: [
+  ["bases", "121a + 11b + c = 512 + 64b + 8c + a, so 120a = 512 + 53b + 7c."],
+  ["dioph", "Digits in base 8 are 0–7. a = 5: 88 = 53b + 7c gives b = 1, c = 5. (a ≤ 4 makes the left side too small.)"],
+  ["", "N = 605 + 11 + 5 = <b>621</b>."],
+] });
+AL("2020-I-4", { title: "Numbers ending in 2020", topic: "Number theory", ans: 93,
+  p: "S is the set of positive integers whose last four digits are 2020 and which are divisible by the number left after removing those four digits (for example 42020 works because 4 divides 42020). Find the sum of all the digits of all numbers in S.",
+  sk: ["divcount", "digits"], tour: [
+  ["divcount", "N = 10000k + 2020 is divisible by k exactly when k divides 2020 = 2² · 5 · 101: 3 · 2 · 2 = 12 divisors."],
+  ["digits", "Divisors 1, 2, 4, 5, 10, 20, 101, 202, 404, 505, 1010, 2020 have digit sums adding to 45."],
+  ["", "Each number also carries 2 + 0 + 2 + 0 = 4: 45 + 12 · 4 = <b>93</b>."],
+] });
+AL("2020-I-5", { title: "Remove one card to get order", topic: "Counting", ans: 52,
+  p: "Cards numbered 1 to 6 are placed in a row. In how many orders can one card be removed so that the remaining five are in increasing or decreasing order?",
+  sk: ["perm", "casework"], tour: [
+  ["perm", "Increasing case: the row is 123456 with one card pulled out and put back somewhere. 6 cards × 5 new spots = 30 moves."],
+  ["casework", "Moving a card one spot left or right is the same as swapping two neighbors, so each of the 5 swaps was counted twice. Distinct non-sorted rows: 25, plus 123456 itself: 26."],
+  ["", "Decreasing is the mirror image, no overlap: 2 · 26 = <b>52</b>."],
+] });
+AL("2020-I-6", { title: "Two balls in two holes", topic: "3D geometry", ans: 173,
+  p: "A flat board has a circular hole of radius 1 and one of radius 2, with centers 7 apart. Two balls of the same radius sit in the holes and touch each other. The square of the radius is m/n in lowest terms. Find m + n.",
+  sk: ["solid3d", "pyth"], tour: [
+  ["solid3d", "A ball of radius r in a hole of radius 1 has its center √(r² − 1) above the board; in the radius-2 hole, √(r² − 4)."],
+  ["pyth", "The centers are 2r apart: 7² + (√(r² − 1) − √(r² − 4))² = 4r²."],
+  ["pyth", "Try r² = 160/13: the heights are 7√3/√13 and 6√3/√13, difference² = 3/13. 49 + 3/13 = 640/13 = 4r² ✓."],
+  ["", "160 + 13 = <b>173</b>."],
+] });
+AL("2020-I-7", { title: "Committees with one more woman", topic: "Counting", ans: 81,
+  p: "A club has 11 men and 12 women. A committee must have exactly one more woman than men (anywhere from 1 to 23 members). Let N be the number of possible committees. Find the sum of the primes that divide N.",
+  sk: ["binom", "primes"], tour: [
+  ["binom", "N = Σ C(11, k) C(12, k + 1). Rewrite C(12, k + 1) = C(12, 11 − k): pick the k men who serve and the 11 − k women who stay off. Every committee becomes a choice of 11 people from 23."],
+  ["binom", "Vandermonde: N = C(23, 11) = 1352078."],
+  ["primes", "1352078 = 2 · 7 · 13 · 17 · 19 · 23."],
+  ["", "Sum <b>81</b>."],
+] });
+AL("2020-I-8", { title: "A bug that turns 60° each night", topic: "Complex numbers", ans: 103,
+  p: "A bug starts at O facing east and walks 5 units. Each night it turns 60° counterclockwise; each day it walks half as far as the day before. It gets arbitrarily close to point P. OP² = m/n in lowest terms. Find m + n.",
+  sk: ["complex", "series"], tour: [
+  ["complex", "Each day's step is the previous one times z = ½(cos 60° + i sin 60°): half as long, turned 60°."],
+  ["series", "P = 5(1 + z + z² + ⋯) = 5/(1 − z)."],
+  ["complex", "1 − z = ¾ − (√3/4)i, so |1 − z|² = 9/16 + 3/16 = ¾. OP² = 25/(¾) = 100/3."],
+  ["", "<b>103</b>."],
+] });
+AL("2020-I-9", { title: "Divisor chains of 20⁹", topic: "Probability", ans: 77,
+  p: "a₁, a₂, a₃ are picked independently and at random (with replacement) from the positive divisors of 20⁹. The probability that a₁ divides a₂ and a₂ divides a₃ is m/n in lowest terms. Find m.",
+  sk: ["divcount", "stars", "prob"], tour: [
+  ["divcount", "20⁹ = 2¹⁸ · 5⁹. A divisor is a pair of exponents: 19 choices for 2, 10 for 5."],
+  ["stars", "The chain needs the exponents of 2 to satisfy x₁ ≤ x₂ ≤ x₃ in 0..18: C(21, 3) = 1330 ways. For 5: C(12, 3) = 220."],
+  ["prob", "Probability = (1330/19³)(220/10³) = 77/1805 after canceling."],
+  ["", "m = <b>77</b>."],
+] });
+AL("2020-I-10", { title: "mᵐ divisible by nⁿ", topic: "Number theory", ans: 407,
+  p: "Positive integers m and n satisfy: m + n shares no factor with 210, mᵐ is a multiple of nⁿ, and m is not a multiple of n. Find the least possible m + n.",
+  sk: ["primes", "exprules", "gcd"], tour: [
+  ["primes", "Every prime of n must divide m. If n were a single prime p, then p | m would make m a multiple of n. So try n = p²."],
+  ["gcd", "p = 2, 3, 5, 7 would put p in both m and n, so in m + n. Smallest allowed: p = 11, n = 121."],
+  ["exprules", "m = 11k with 11 ∤ k: 11ᵐ must reach 11²⁴², so m ≥ 242. Try k = 22, 23, 24, 25: m + n = 363, 374, 385, 396, each hitting 3, 2, 5 or 2."],
+  ["", "k = 26: m = 286, m + n = 407 = 11 · 37 ✓. Answer <b>407</b>."],
+] });
+AL("2020-I-11", { title: "Two quadratics, one composition", topic: "Polynomials", ans: 510,
+  p: "f(x) = x² + ax + b and g(x) = x² + cx + d. Count ordered triples (a, b, c) of integers, each between −10 and 10 inclusive, for which some integer d makes g(f(2)) = g(f(4)) = 0.",
+  sk: ["poly", "vieta", "casework"], tour: [
+  ["casework", "Either f(2) = f(4), or f(2) and f(4) are the two different roots of g."],
+  ["poly", "f(2) = f(4) means 4 + 2a = 16 + 4a, a = −6. Then b and c are free (21 · 21 = 441) and d is chosen to make f(2) a root of g."],
+  ["vieta", "Otherwise the roots of g add to −c: (4 + 2a + b) + (16 + 4a + b) = −c, so c = −20 − 6a − 2b, and the product sets d."],
+  ["casework", "Count a ≠ −6 and b in range with −10 ≤ −20 − 6a − 2b ≤ 10: 69 pairs."],
+  ["", "441 + 69 = <b>510</b>."],
+] });
+AL("2020-I-12", { title: "149ⁿ − 2ⁿ and a big divisor", topic: "Number theory", ans: 270,
+  p: "Let n be the least positive integer for which 149ⁿ − 2ⁿ is divisible by 3³ · 5⁵ · 7⁷. Find how many positive divisors n has.",
+  sk: ["euler", "mod", "divcount"], tour: [
+  ["mod", "149 − 2 = 147 = 3 · 7². Lifting the exponent: when p divides a − b (p odd), the power of p in aⁿ − bⁿ is the power in a − b plus the power in n."],
+  ["mod", "For 3: 1 + v₃(n) ≥ 3, so 9 | n. For 7: 2 + v₇(n) ≥ 7, so 7⁵ | n."],
+  ["euler", "For 5: 149/2 ≡ 2 mod 5, and 2 has order 4, so 4 | n. 149⁴ − 2⁴ has exactly one factor of 5, so 5⁴ | n."],
+  ["divcount", "n = 2² · 3² · 5⁴ · 7⁵: divisors 3 · 3 · 5 · 6 = <b>270</b>."],
+] });
+AL("2020-I-13", { title: "Perpendicular bisector of an angle bisector", topic: "Geometry", ans: 36,
+  p: "In triangle ABC with AB = 4, BC = 5, CA = 6, the bisector of angle A meets BC at D. The perpendicular bisector of AD meets the bisectors of angles B and C at E and F. The area of triangle AEF is m√n/p in lowest form. Find m + n + p.",
+  sk: ["bisector", "cyclic", "trig", "area"], tour: [
+  ["bisector", "BD : DC = 4 : 6, so BD = 2, DC = 3, and AD² = AB · AC − BD · DC = 24 − 6 = 18."],
+  ["cyclic", "E is on the bisector of B and EA = ED, so E is the arc midpoint of AD on the circle through A, B, D. Then ∠EAD = ∠EBD = B/2. Same for F: ∠FAD = C/2."],
+  ["trig", "cos B = 1/8, so cos(B/2) = ¾ and AE = (AD/2)/cos(B/2) = 2√2. cos C = ¾, cos²(C/2) = 7/8, AF² = 36/7. cos A = 9/16, cos(A/2) = 5/(4√2)."],
+  ["area", "∠EAF = (B + C)/2, whose sine is cos(A/2). Area = ½ · 2√2 · (6/√7) · 5/(4√2) = 15√7/14."],
+  ["", "15 + 7 + 14 = <b>36</b>."],
+] });
+AL("2020-I-14", { title: "Roots of P(P(x))", topic: "Polynomials", ans: 85,
+  p: "P(x) is a quadratic with leading coefficient 1 (complex coefficients allowed). P(P(x)) = 0 has four different solutions: 3, 4, a and b. Find the sum of all possible values of (a + b)².",
+  sk: ["poly", "vieta", "casework"], tour: [
+  ["poly", "If P has roots r and s, then P(P(x)) = 0 means P(x) = r or P(x) = s: two quadratics with the same root sum t (minus P's x-coefficient)."],
+  ["casework", "Case 1: 3 and 4 solve the same one. Then a and b solve the other, so a + b = 3 + 4 = 7: (a + b)² = 49."],
+  ["vieta", "Case 2: P(3) = r, P(4) = s, so a = t − 3, b = t − 4. Write P = x² − tx + c. Using P(3) + P(4) = t and P(3)P(4) = c gives t = ½, so a + b = −6: 36."],
+  ["", "49 + 36 = <b>85</b>."],
+] });
+AL("2020-I-15", { title: "Tangent to circle HBC", topic: "Geometry", ans: 58,
+  p: "Acute triangle ABC has circumcircle ω and orthocenter H. The tangent at H to the circle through H, B, C meets ω at X and Y, with HA = 3, HX = 2, HY = 6. The area of ABC is m√n with n squarefree. Find m + n.",
+  sk: ["power", "inscribed", "trig", "area"], tour: [
+  ["power", "Power of H in ω: HX · HY = 12. The altitude through A meets ω again at H′, the mirror image of H over BC, so HA · HH′ = 12: HH′ = 4 and H is 2 from BC."],
+  ["inscribed", "Circle HBC is ω reflected over BC; its center O′ makes AHO′O a parallelogram. So the tangent at H (⊥ O′H) is ⊥ AO: A is the midpoint of arc XY, AX = AY."],
+  ["trig", "The foot M from A to XY is XY's midpoint: XM = 4, HM = 2, AM = √5, AX² = 21. Chord rule AX² = 2R · AM gives R = 21/(2√5). AH = 2R cos A gives cos A = √5/7."],
+  ["area", "Altitude = AH + 2 = 5. BC = 2R sin A = 6√11/√5. Area = ½ · 5 · 6√11/√5 = 3√55."],
+  ["", "3 + 55 = <b>58</b>."],
+] });
+
+/* ----- 2020 AIME II ----- */
+AL("2020-II-1", { title: "m²n = 20²⁰", topic: "Number theory", ans: 231,
+  p: "Count ordered pairs (m, n) of positive integers with m² · n = 20²⁰.",
+  sk: ["divcount", "exprules"], tour: [
+  ["exprules", "20²⁰ = 2⁴⁰ · 5²⁰. Pick m first; n is whatever is left, so m² must divide 20²⁰."],
+  ["divcount", "m's power of 2: 0 to 20 (21 choices). Power of 5: 0 to 10 (11 choices)."],
+  ["", "21 · 11 = <b>231</b>."],
+] });
+AL("2020-II-2", { title: "Slope from a random point", topic: "Probability", ans: 171,
+  p: "P is a random point inside the unit square with corners (0,0), (1,0), (1,1), (0,1). The probability that the line through P and (5/8, 3/8) has slope at least ½ is m/n in lowest terms. Find m + n.",
+  sk: ["geoprob", "lines"], tour: [
+  ["lines", "Draw the line of slope ½ through (5/8, 3/8): it runs from (0, 1/16) to (1, 9/16). Right of x = 5/8, good points are above it; left of x = 5/8, below it."],
+  ["geoprob", "Right piece: 3/8 · 1 − 3/8 · (3/8 + 9/16)/2 = 51/256. Left piece: 5/8 · (1/16 + 3/8)/2 = 35/256."],
+  ["", "86/256 = 43/128. Answer <b>171</b>."],
+] });
+AL("2020-II-3", { title: "Logs with changing bases", topic: "Logarithms", ans: 103,
+  p: "x satisfies log base 2ˣ of 3²⁰ = log base 2ˣ⁺³ of 3²⁰²⁰. x = m/n in lowest terms. Find m + n.",
+  sk: ["logs"], tour: [
+  ["logs", "Change of base: log base 2ˣ of 3²⁰ = 20 log 3/(x log 2). The other side is 2020 log 3/((x + 3) log 2)."],
+  ["logs", "20/x = 2020/(x + 3) → 20x + 60 = 2020x → x = 3/100."],
+  ["", "<b>103</b>."],
+] });
+AL("2020-II-4", { title: "Find the rotation", topic: "Coordinates", ans: 108,
+  p: "Triangle ABC has A(0,0), B(0,12), C(16,0); triangle A′B′C′ has A′(24,18), B′(36,18), C′(24,2). A clockwise rotation by m degrees (0 &lt; m &lt; 180) about (x, y) takes ABC to A′B′C′. Find m + x + y.",
+  sk: ["coords", "angles"], tour: [
+  ["angles", "AB points straight up; A′B′ points right. Up turned to right is 90° clockwise, so m = 90."],
+  ["coords", "Clockwise 90° about (x, y) sends (p, q) to (x + (q − y), y − (p − x)). For A: (x − y, x + y) = (24, 18), so x = 21, y = −3."],
+  ["", "90 + 21 − 3 = <b>108</b>."],
+] });
+AL("2020-II-5", { title: "Digit sums in base 4 and base 8", topic: "Bases", ans: 151,
+  p: "f(n) is the sum of n's base-4 digits and g(n) the sum of f(n)'s base-8 digits. Let N be the least n for which g(n), written in base 16, needs a letter digit (A–F). Find N mod 1000.",
+  sk: ["bases", "digits"], tour: [
+  ["bases", "Need g(n) ≥ 10. The smallest number whose base-8 digits add to 10 is 37₈ = 31. So we need f(n) = 31."],
+  ["digits", "Smallest n with base-4 digit sum 31: use as many 3s as possible, the rest in front: 1 followed by ten 3s = 2 · 4¹⁰ − 1 = 2097151."],
+  ["", "Mod 1000: <b>151</b>."],
+] });
+AL("2020-II-6", { title: "A sequence that repeats", topic: "Sequences", ans: 626,
+  p: "t₁ = 20, t₂ = 21 and tₙ = (5tₙ₋₁ + 1)/(25tₙ₋₂) for n ≥ 3. t₂₀₂₀ = p/q in lowest terms. Find p + q.",
+  sk: ["recseq", "patterns"], tour: [
+  ["recseq", "Compute: t₃ = 53/250, t₄ = 103/26250, t₅ = 101/525, then t₆ = 20 and t₇ = 21 again."],
+  ["patterns", "Period 5. 2020 is a multiple of 5, so t₂₀₂₀ = t₅ = 101/525."],
+  ["", "<b>626</b>."],
+] });
+AL("2020-II-7", { title: "A ball inside two crossed cones", topic: "3D geometry", ans: 298,
+  p: "Two identical cones (base radius 3, height 8) have axes crossing at right angles at a point inside both, 3 from each base. Find the largest possible r² for a ball inside both cones, as m/n in lowest terms, and give m + n.",
+  sk: ["solid3d", "similar", "trig"], tour: [
+  ["solid3d", "By symmetry the best center is the crossing point. Slice through both axes: each cone becomes a triangle, and the ball's radius is the distance to the nearest side."],
+  ["trig", "The crossing point is 8 − 3 = 5 from each apex. The slant side makes angle θ with the axis where sin θ = 3/√73 (slant length √(9 + 64))."],
+  ["similar", "Distance to the side = 5 sin θ = 15/√73 (smaller than the 3 to the base). r² = 225/73."],
+  ["", "<b>298</b>."],
+] });
+AL("2020-II-8", { title: "Nested absolute values", topic: "Absolute value", ans: 101,
+  p: "f₁(x) = |x − 1| and fₙ(x) = fₙ₋₁(|x − n|). Find the least n for which the zeros of fₙ add up to more than 500,000.",
+  sk: ["absval", "patterns", "series"], tour: [
+  ["absval", "fₙ(x) = 0 means |x − n| is a zero of fₙ₋₁, so x = n ± (each old zero). Small cases: {1}, {1, 3}, {0, 2, 4, 6}."],
+  ["patterns", "The zeros are every other integer from T = n(n + 1)/2 down to 2n − T, centered at n. There are T − n + 1 of them."],
+  ["series", "Sum = n(T − n + 1). n = 100: 495,100. n = 101: 510,151."],
+  ["", "<b>101</b>."],
+] });
+AL("2020-II-9", { title: "Reseating without old neighbors", topic: "Counting", ans: 90,
+  p: "Six friends sit in a row of six chairs. After a break they sit down again so that no two people who were next to each other before are next to each other now. How many seating orders are possible?",
+  sk: ["pie", "perm"], tour: [
+  ["pie", "Count orders where none of the 5 old neighbor pairs sit together. Inclusion–exclusion: glue chosen pairs into blocks."],
+  ["perm", "Choosing k pairs leaves 6 − k blocks; each run of glued pairs can face 2 ways. Totals for k = 0..5: 720, 1200, 768, 228, 32, 2."],
+  ["", "720 − 1200 + 768 − 228 + 32 − 2 = <b>90</b>."],
+] });
+AL("2020-II-10", { title: "Sum of cubes with remainder 17", topic: "Number theory", ans: 239,
+  p: "Find the sum of all positive integers n such that 1³ + 2³ + ⋯ + n³ leaves remainder 17 when divided by n + 5.",
+  sk: ["series", "mod"], tour: [
+  ["series", "1³ + ⋯ + n³ = (n(n + 1)/2)²."],
+  ["mod", "Mod n + 5, n ≡ −5, so 4 · sum ≡ (n(n + 1))² ≡ 400. We need 4 · 17 ≡ 400, so n + 5 divides 332 = 4 · 83, and n + 5 &gt; 17."],
+  ["mod", "Check the candidates directly (the factor 4 can hide a factor of 2): n + 5 = 83 (n = 78) and n + 5 = 166 (n = 161) work; 332 does not."],
+  ["", "78 + 161 = <b>239</b>."],
+] });
+AL("2020-II-11", { title: "Three quadratics sharing roots", topic: "Polynomials", ans: 71,
+  p: "P(x) = x² − 3x − 7. Q and R are quadratics with leading coefficient 1. Each pair of the sums P + Q, P + R, Q + R has a common root, the three common roots are different, and Q(0) = 2. R(0) = m/n in lowest terms. Find m + n.",
+  sk: ["poly", "vieta", "systems"], tour: [
+  ["poly", "Call the shared roots r (P+Q, P+R), s (P+Q, Q+R), t (P+R, Q+R). Each sum has leading coefficient 2, so P + Q = 2(x − r)(x − s), P + R = 2(x − r)(x − t), Q + R = 2(x − s)(x − t)."],
+  ["vieta", "P = ½[(P+Q) + (P+R) − (Q+R)] = (x − r)(x − s) + (x − r)(x − t) − (x − s)(x − t). Its x-coefficient is −2r = −3, so r = 3/2; constant rs + rt − st = −7."],
+  ["systems", "Q(0) = rs + st − rt = 2. Adding: 2rs = −5, s = −5/3. Then t(r − s) = −9/2 gives t = −27/19."],
+  ["", "R(0) = rt + st − rs = 52/19. Answer <b>71</b>."],
+] });
+AL("2020-II-12", { title: "A line across a numbered grid", topic: "Coordinates", ans: 248,
+  p: "m and n are odd integers greater than 1. An m × n grid of unit squares is numbered 1 to mn, left to right, then the next row down. Square 200 is in the top row and square 2000 in the bottom row. Count pairs (m, n) for which the line through the centers of squares 200 and 2000 passes through the inside of square 1099.",
+  sk: ["coords", "lines", "casework"], tour: [
+  ["casework", "Top row: n ≥ 200. Bottom row: (m − 1)n &lt; 2000 ≤ mn."],
+  ["coords", "Square 200 is at (row 1, column 200); square 2000 at (row m, column 2000 − (m − 1)n). Since m is odd, their midpoint is the center of square 1100, just right of 1099."],
+  ["lines", "Over m − 1 rows the line shifts 1800 − (m − 1)n columns. It enters 1099 when it moves more than half a column in half a row: |1800 − (m − 1)n| &gt; m − 1."],
+  ["", "Count odd pairs meeting all conditions: <b>248</b>."],
+] });
+AL("2020-II-13", { title: "Pentagon with an inscribed circle", topic: "Geometry", ans: 60,
+  p: "Convex pentagon ABCDE has AB = 5, BC = CD = DE = 6, EA = 7, and a circle tangent to all five sides. Find its area.",
+  sk: ["tangent", "trig", "area"], tour: [
+  ["tangent", "Two tangents from a corner are equal. Call them a, b, c, d, e at A..E: a + b = 5, b + c = 6, c + d = 6, d + e = 6, e + a = 7. Adding: a + ⋯ + e = 15, so a = 3, b = 2, c = 4, d = 2, e = 4."],
+  ["trig", "The half-angles at the corners have tan = r/(tangent length) and add to 180°. Try r = 4: 2·arctan(½) = arctan(4/3), arctan(¾) + arctan(4/3) = 90°, plus 2 · 45° = 180° ✓."],
+  ["area", "Area = r · (half the perimeter) = 4 · 15 = <b>60</b>."],
+] });
+AL("2020-II-14", { title: "f(x) = x times its fractional part", topic: "Floor", ans: 10,
+  p: "For real x, {x} = x − ⌊x⌋ and f(x) = x{x}. Let N be the number of solutions of f(f(f(x))) = 17 with 0 ≤ x ≤ 2020. Find N mod 1000.",
+  sk: ["floor", "funcs", "stars"], tour: [
+  ["funcs", "On [k, k + 1), f climbs steadily from 0 toward k + 1. So f(x) = y has exactly one solution in each such piece with k ≥ ⌊y⌋, up to k = 2019."],
+  ["floor", "Work backward: the solution z of f(z) = 17 can lie in pieces k = 17..2019; then f(w) = z has solutions in pieces j ≥ k; then f(x) = w in pieces i ≥ j."],
+  ["stars", "So N counts choices 17 ≤ k ≤ j ≤ i ≤ 2019: three picks with repeats from 2003 values = C(2005, 3)."],
+  ["", "2005 · 2004 · 2003/6 = 2005 · 334 · 2003 ≡ 5 · 334 · 3 ≡ <b>10</b> mod 1000."],
+] });
+AL("2020-II-15", { title: "Projections from the tangent point", topic: "Geometry", ans: 717,
+  p: "Acute triangle ABC has circumcircle ω. The tangents to ω at B and C meet at T, and X, Y are the feet of the perpendiculars from T to lines AB and AC. BT = CT = 16, BC = 22, and TX² + TY² + XY² = 1143. Find XY².",
+  sk: ["tangent", "trig", "inscribed"], tour: [
+  ["tangent", "Tangent–chord angle: ∠TBC = ∠A. Half of BC over BT: cos A = 11/16, sin² A = 135/256."],
+  ["inscribed", "The angle between TB and line AB is A + B, whose sine is sin C. So TX = 16 sin C, TY = 16 sin B. Also ∠XTY = 180° − A."],
+  ["trig", "Law of cosines in TXY: XY² = TX² + TY² + 2TX·TY cos A. And the triangle identity sin²B + sin²C − 2 sin B sin C cos A = sin²A gives TX² + TY² − 2TX·TY cos A = 256 sin²A = 135."],
+  ["trig", "Let U = TX² + TY², V = 2TX·TY cos A. Then 2U + V = 1143 and U − V = 135: U = 426, V = 291."],
+  ["", "XY² = U + V = <b>717</b>."],
+] });
+/* =========================================================
    APP STATE + HELPERS
    ========================================================= */
 const S = {
@@ -21171,12 +22829,13 @@ function viewLesson() {
   const path = S.tier ? tierPath(S.tier).filter(l => inLevel(S.student, l.id)) : ready;
   const next = path[path.findIndex(l => l.id === S.lessonId) + 1];
   const status = lessonStatus(S.student, S.lessonId);
-  return `
+  return `${alBackBar()}
   <nav class="crumbs"><button data-act="go" data-v="learn">Learn</button><span>›</span><button data-act="chapter" data-id="${meta.chapter.id}">${meta.chapter.title}</button><span>›</span><span>${meta.group.title}</span></nav>
   <div class="lesson">
     <article class="prose">
       <div><span class="eyebrow">${meta.chapter.title} · about ${les.minutes} min</span><h1>${les.title}</h1><div class="row" style="margin-top:8px">${tierTag(S.lessonId)}${lvlTag(S.lessonId)}${awardMini(S.student, S.lessonId)}${statusTag(status)}<span class="status">for ${nameOf(S.student)}${inLevel(S.student, S.lessonId) ? "" : " · above the level set for " + S.student}</span><span style="margin-left:auto">${exToggle()}</span></div></div>
       ${exState(withTricks(S.lessonId, les.body()))}
+      ${alBox("les", S.lessonId)}
       <h3 id="check">Check yourself</h3>
       <p class="status">Fractions OK (7/2) · ${Math.round(COMPLETE_AT * 100)}% to complete</p>
       ${quizHTML(S.lessonId, les.quiz, st)}
@@ -21637,7 +23296,7 @@ const BOOK_CACHE = {};
 function bookChapterHTML(c) {
   if (BOOK_CACHE[c.id]) return BOOK_CACHE[c.id];
   const ci = BOOK.indexOf(c) + 1, n = c.secs.length;
-  return BOOK_CACHE[c.id] = c.secs.map((s, k) => `<section class="bsec" id="bs-${s.id}"><div class="bsec-h"><span class="bsec-n">${ci}.${k + 1}</span><div class="bsec-t"><h3>${s.t}${s.lv ? " " + lv(s.lv) : ""}</h3><span class="bsec-p" aria-label="Section ${k + 1} of ${n}">${Array.from({ length: n }, (_, j) => `<i class="${j <= k ? "on" : ""}"></i>`).join("")}<em>Section ${k + 1} of ${n}</em></span></div></div>${glossify(bookPolish(s.h))}</section>`).join("");
+  return BOOK_CACHE[c.id] = c.secs.map((s, k) => `<section class="bsec" id="bs-${s.id}"><div class="bsec-h"><span class="bsec-n">${ci}.${k + 1}</span><div class="bsec-t"><h3>${s.t}${s.lv ? " " + lv(s.lv) : ""}</h3><span class="bsec-p" aria-label="Section ${k + 1} of ${n}">${Array.from({ length: n }, (_, j) => `<i class="${j <= k ? "on" : ""}"></i>`).join("")}<em>Section ${k + 1} of ${n}</em></span></div></div>${glossify(bookPolish(s.h))}${alBox("book", c.id + "." + s.id)}</section>`).join("");
 }
 function bookTOC(cur) {
   return `<ol class="btoc-list">${BOOK.map((c, i) => `<li class="${c.id === cur ? "cur" : ""}"><button data-act="bookgo" data-ref="${c.id}"><span class="bn">${i + 1}</span>${c.title}</button>
@@ -21657,6 +23316,7 @@ function viewBook() {
     </section>`;
   const i = BOOK.indexOf(c), prev = BOOK[i - 1], next = BOOK[i + 1];
   return `
+${alBackBar()}
   <nav class="crumbs"><button data-act="bookgo" data-ref="">Textbook</button><span>›</span><span>Chapter ${i + 1}</span></nav>
   <div class="book">
     <aside class="btoc panel"><span class="eyebrow">Contents</span>${bookTOC(c.id)}</aside>
@@ -21769,11 +23429,15 @@ const DD_GUIDE = `
 </div>`;
 
 function viewAime() {
+  if (S.alId && alProb(S.alId)) return alStudyView();
+  if (S.alExam) return alExamView();
   const o = S.ddId && ddGet(S.ddId);
   if (!o) {
     const seen = ddSeen();
     return `
     <section style="display:flex;flex-direction:column;gap:8px"><span class="eyebrow">AIME I · AIME II · 2024 to 2026 · problems 1 to 15</span><h1>AIME Deep Dives</h1></section>
+    ${alHome()}
+    <h2 class="al-h" style="max-width:1000px">Deep Dives</h2>
     <details class="panel dd-guidebox" ${S.ddGuide ? "open" : ""}><summary><b>Start here: how to attack an AIME problem</b></summary>${ddPolish(DD_GUIDE)}</details>
     <section class="dd-grid">${DD_TESTS.map(([y, t]) => `
       <article class="chap"><div class="chap-h"><h3>${y} AIME ${t}</h3><span class="chap-n">${AIME_DD.filter(p => p.yr === y && p.t === t && seen.has(p.id)).length}/${AIME_DD.filter(p => p.yr === y && p.t === t).length}</span></div>
@@ -21873,6 +23537,133 @@ app.addEventListener("toggle", e => {
   else if (d.dataset.hint != null) S.ddHint[id] = { ...S.ddHint[id], [d.dataset.hint]: d.open };
   else if (d.dataset.faq != null) S.ddFaq[id] = { ...S.ddFaq[id], [d.dataset.faq]: d.open };
 }, true);
+/* =========================================================
+   AIME LINKS VIEW
+   1. alBox(kind, ref): "AIME problems that use this" carve-out at the end of a lesson or Textbook section.
+   2. Exam index (AIME tab): pick a past exam, answer all 15, then open any problem's study page:
+      the skills it needs (key idea + links to the lesson and Textbook section), the tagged guided tour,
+      and the Deep Dive when there is one.
+   Answers are kept per person in this browser (cml.al.ans.<student>).
+   ========================================================= */
+const alAnsKey = () => `cml.al.ans.${S.student}`;
+const alAns = () => store.lsGet(alAnsKey(), {});
+const alOk = (o, v) => v !== undefined && v !== "" && (+v === o.ans || (o.alt || []).includes(+v));
+const alTestName = k => { const [y, t] = k.split("-"); return `${y} AIME ${t}`; };
+const alShort = o => `${o.yr} AIME ${o.t} #${o.n}`;
+S.alTour = S.alTour || {};
+
+// one tag chip: learn lesson link, with the Textbook section as a second link
+function skChip(k, cur) {
+  const s = skInfo(k); if (!s) return "";
+  return `<span class="al-tag${cur ? " cur" : ""}"><button class="al-tl" data-al="les" data-id="${s.les}" title="Open the lesson">${s.learn}</button>${s.bookT ? `<button class="al-tb" data-al="book" data-ref="${s.book}" title="Open the Textbook section">${s.bookT}</button>` : ""}</span>`;
+}
+// the guided tour; steps whose skill matches (kind, ref) are highlighted
+function alTour(o, kind, ref) {
+  return `<ol class="al-tour">${o.tour.map(([k, h]) => {
+    const cur = kind && k && AIME_SK[k] && AIME_SK[k][kind] === ref;
+    return `<li class="${cur ? "here" : ""}">${k ? skChip(k, cur) : ""}<div>${ddPolish(h)}</div></li>`;
+  }).join("")}</ol>`;
+}
+
+/* ---------- 1. carve-out in lessons and Textbook sections ---------- */
+function alBox(kind, ref) {
+  const list = alFor(kind, ref); if (!list.length) return "";
+  const here = kind === "les" ? "this lesson" : "this section";
+  return `<details class="al-box"><summary><span class="al-badge">AIME</span><b>Real AIME problems that use ${here}</b><span class="al-cnt">${list.length}</span></summary>
+    <p class="status" style="margin:6px 0 0">Newest first · highlighted steps use ${here}</p>
+    <div class="al-items">${list.map(o => `
+      <details class="al-item"><summary><span class="dd-n">${o.n}</span><span class="dd-t">${o.yr} AIME ${o.t} · ${o.title}<small>${o.sk.map(k => skInfo(k)?.lesT).filter(Boolean).join(" · ")}</small></span></summary>
+        <div class="al-body">
+          <p class="al-p">${ddPolish(o.p)}</p>
+          <details class="al-sub"><summary>Answer</summary><p><b>${o.ans}</b>${o.alt ? ` (${o.alt.join(", ")} was also accepted)` : ""}</p></details>
+          <details class="al-sub"><summary>Guided tour</summary>${alTour(o, kind, ref)}</details>
+          <div class="row" style="gap:14px"><button class="xref" data-al="study" data-ref="${o.id}">Study page</button>${o.dd ? `<button class="xref" data-al="dd" data-ref="${o.id}">Full Deep Dive</button>` : ""}<a class="dd-src" href="${ddLink(o)}" target="_blank" rel="noopener">Official wording (AoPS Wiki)</a></div>
+        </div></details>`).join("")}</div></details>`;
+}
+
+/* back link shown on a lesson or Textbook page opened from a study page */
+function alBackBar() {
+  const o = S.alBack && alProb(S.alBack); if (!o) return "";
+  return `<div class="al-back"><button class="btn small" data-al="back">← Back to ${alShort(o)}</button></div>`;
+}
+
+/* ---------- 2. exam index ---------- */
+function alHome() {
+  const ans = alAns();
+  return `<section class="al-home"><h2>Exam index</h2>
+    <div class="al-tests">${alTests().map(k => {
+      const ps = alAll().filter(o => `${o.yr}-${o.t}` === k), ok = ps.filter(o => alOk(o, ans[o.id])).length;
+      return `<button class="al-test" data-al="exam" data-ref="${k}"><b>${alTestName(k)}</b><small>${ok}/${ps.length} correct</small></button>`;
+    }).join("")}</div></section>`;
+}
+function alExamView() {
+  const k = S.alExam, ps = alAll().filter(o => `${o.yr}-${o.t}` === k), ans = alAns(), chk = S.alChecked && S.alChecked[k];
+  const ok = ps.filter(o => alOk(o, ans[o.id])).length;
+  return `
+  <nav class="crumbs"><button data-al="home">AIME</button><span>›</span><span>${alTestName(k)}</span></nav>
+  <article class="prose dd">
+    <div><span class="eyebrow">Exam index · 15 problems · 3 hours</span><h1>${alTestName(k)}</h1>
+      <div class="row" style="margin-top:8px"><button class="btn primary" data-al="checkall">Check my answers</button>${chk ? `<span class="dd-res ok">${ok} of ${ps.length} correct</span>` : ""}<button class="btn ghost small" data-al="clear">Clear answers</button></div></div>
+    <ol class="al-exam">${ps.map(o => {
+      const v = ans[o.id] ?? "", res = chk && v !== "" ? (alOk(o, v) ? "ok" : "no") : "";
+      return `<li class="panel al-q"><div class="al-qh"><span class="dd-n">${o.n}</span><span class="al-qt">${o.title}</span></div>
+        <p class="al-p">${ddPolish(o.p)}</p>
+        <div class="dd-try"><input class="numin al-in" data-id="${o.id}" inputmode="numeric" maxlength="3" autocomplete="off" value="${v}" aria-label="Answer to problem ${o.n}">
+          ${res ? `<span class="dd-res ${res}">${res === "ok" ? "Correct" : "Not yet"}</span>` : ""}
+          <button class="btn small${res === "no" || (chk && v === "") ? " primary" : ""}" data-al="study" data-ref="${o.id}">Study this one →</button></div></li>`;
+    }).join("")}</ol>
+  </article>`;
+}
+function alStudyView() {
+  const o = alProb(S.alId); if (!o) return "";
+  const k = `${o.yr}-${o.t}`, ps = alAll().filter(x => `${x.yr}-${x.t}` === k), i = ps.indexOf(o), prev = ps[i - 1], next = ps[i + 1];
+  const v = alAns()[o.id] ?? "", res = S.alRes && S.alRes[o.id], showTour = !!S.alTour[o.id];
+  const sk = [...new Set([...o.sk, ...o.tour.map(x => x[0]).filter(Boolean)])];
+  return `
+  <nav class="crumbs"><button data-al="home">AIME</button><span>›</span><button data-al="exam" data-ref="${k}">${alTestName(k)}</button><span>›</span><span>Problem ${o.n}</span></nav>
+  <article class="prose dd">
+    <div><span class="eyebrow">${alTestName(k)} · Problem ${o.n}</span><h1>${o.title}</h1></div>
+    <div class="panel dd-prob"><span class="lbl">The problem</span><p>${ddPolish(o.p)}</p>${o.fig || ""}<a class="dd-src" href="${ddLink(o)}" target="_blank" rel="noopener">Official wording (AoPS Wiki)</a></div>
+    <div class="dd-try"><label for="alone">Your answer</label><input class="numin al-in" id="alone" data-id="${o.id}" inputmode="numeric" maxlength="3" autocomplete="off" value="${v}"><button class="btn" data-al="check1">Check</button>
+      ${res ? `<span class="dd-res ${res}">${res === "ok" ? `Correct: ${o.ans}` : "Not yet"}</span>` : ""}</div>
+    <h2 class="al-h">What you need</h2>
+    <div class="al-skills">${sk.map((key, j) => { const s = skInfo(key); return s ? `
+      <div class="al-skill"><div class="al-sn">${j + 1}</div><div class="al-sc"><b>${s.lesT}</b><p>${ddPolish(s.idea)}</p>
+        <div class="row" style="gap:8px"><button class="btn small" data-al="les" data-id="${s.les}">Lesson: ${s.learn}</button>${s.bookT ? `<button class="btn ghost small" data-al="book" data-ref="${s.book}">${s.bookT}</button>` : ""}</div></div></div>` : ""; }).join("")}</div>
+    <h2 class="al-h">Guided tour</h2>
+    ${showTour ? alTour(o) : ""}
+    <div class="row"><button class="btn${showTour ? " ghost" : " primary"}" data-al="tour" aria-expanded="${showTour}">${showTour ? "Hide the guided tour" : "Show the guided tour"}</button>${o.dd ? `<button class="btn" data-al="dd" data-ref="${o.id}">Full Deep Dive: hints, faster ways, FAQ</button>` : ""}</div>
+    <div class="row" style="justify-content:space-between;margin-top:10px">
+      ${prev ? `<button class="btn" data-al="study" data-ref="${prev.id}">← Problem ${prev.n}</button>` : "<span></span>"}
+      ${next ? `<button class="btn primary" data-al="study" data-ref="${next.id}">Problem ${next.n} →</button>` : `<button class="btn" data-al="exam" data-ref="${k}">Back to the exam</button>`}
+    </div>
+  </article>`;
+}
+const alGo = extra => { Object.assign(S, { alExam: null, alId: null, ddId: null }, extra); go("aime"); };
+
+app.addEventListener("click", e => {
+  const b = e.target.closest("[data-al]"); if (!b) return;
+  const a = b.dataset.al;
+  if (a === "home") alGo({});
+  else if (a === "exam") alGo({ alExam: b.dataset.ref });
+  else if (a === "study") alGo({ alId: b.dataset.ref, alExam: null });
+  else if (a === "dd") { S.alExam = S.alId = null; ddGo(b.dataset.ref); }
+  else if (a === "les") { if (S.view === "aime" && S.alId) S.alBack = S.alId; go("lesson", { lessonId: b.dataset.id }); }
+  else if (a === "book") { if (S.view === "aime" && S.alId) S.alBack = S.alId; bookGo(b.dataset.ref); }
+  else if (a === "back") { const id = S.alBack; S.alBack = null; alGo({ alId: id }); }
+  else if (a === "tour") { S.alTour[S.alId] = !S.alTour[S.alId]; render(); }
+  else if (a === "checkall") { S.alChecked = { ...S.alChecked, [S.alExam]: true }; render(); }
+  else if (a === "clear") { const ans = alAns(); for (const id of Object.keys(ans)) if (id.startsWith(S.alExam + "-")) delete ans[id]; store.lsSet(alAnsKey(), ans); S.alChecked = { ...S.alChecked, [S.alExam]: false }; render(); }
+  else if (a === "check1") { const o = alProb(S.alId), v = alAns()[o.id]; if (v === undefined || v === "") return; S.alRes = { ...S.alRes, [o.id]: alOk(o, v) ? "ok" : "no" }; render(); }
+});
+app.addEventListener("input", e => {
+  const t = e.target; if (!t.classList?.contains("al-in")) return;
+  t.value = t.value.replace(/\D/g, "").slice(0, 3);
+  const ans = alAns(); ans[t.dataset.id] = t.value; store.lsSet(alAnsKey(), ans);
+});
+app.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.id === "alone") { e.preventDefault(); document.querySelector('[data-al="check1"]')?.click(); } });
+// a tab click leaves the study trail
+document.addEventListener("click", e => { if (e.target.closest("[data-go]")) { S.alBack = null; S.alExam = null; S.alId = null; } }, true);
 /* =========================================================
    RENDER + EVENTS
    ========================================================= */
